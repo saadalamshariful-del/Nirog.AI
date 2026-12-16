@@ -1,0 +1,6 @@
+# PREVIEW: nothing may be crawled yet. At launch replace the two lines below with "User-agent: *" and "Allow: /",
+# and decide whether AI search crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended) are welcome.
+User-agent: *
+Disallow: /
+
+Sitemap: https://bhsplc.com/sitemap.xml

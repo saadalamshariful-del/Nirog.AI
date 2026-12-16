@@ -1,0 +1,52 @@
+# Bio Health Sciences (BHS) website preview (16 Dec 2026)
+
+Static site, no build step to view. Open it through a local server (ES modules do not load from file://):
+
+    cd bhs-site && python3 -m http.server 8080      # then open http://localhost:8080
+
+Edit pages in tools/build.py (data at the top: products, portal product lists, English and Spanish strings),
+then run `python3 tools/build.py` to regenerate every HTML file.
+
+## Round 3 (16 Dec): SEO, GEO, newsroom
+- SEO: every page has a canonical link, Open Graph and Twitter tags, hreflang between the US (en-US) and Paraguay (es-PY) portals,
+  breadcrumbs and schema.org JSON-LD (Organization with parent, WebSite, AboutPage + Person for the CEO, ItemList of Drug
+  with prescriptionStatus, FAQPage on partners and both portals, MedicalWebPage, SoftwareApplication for Nirog.AI, NewsArticle).
+  sitemap.xml and robots.txt are generated. SITE in tools/build.py is https://bhsplc.com.
+  Preview stays noindex and robots.txt disallows all: switch both at launch (see the comments).
+- GEO (AI search): llms.txt summary, a dated fact sheet on about.html, a partner FAQ, short checkable statements.
+- Newsroom: newsroom.html (releases, media kit with logo, colours, pack shots, boilerplate, media contact slot) and
+  press/2026-12-31-bhs-launch.html, a DRAFT launch release, embargoed and marked for CEO and legal approval; the CEO quote is a slot.
+- Privacy summary page; portal FAQs (payment, lead time); "Have these ready" checklist on the request pages; news teaser on home.
+- Hero: js/hero.min.js is one minified bundle (three + addons + Lenis + hero, 852 KB, 221 KB gzipped) built by tools/bundle.mjs;
+  edit js/hero.js, then rebuild the bundle. The import map is gone.
+
+## Pages
+Company site (B2B): newsroom, privacy, press/, index (scroll capsule-pot hero with the BHS label), about, portfolio (filter + product details),
+partners (ways to partner, steps, market table slot, business enquiry), stories (patient video slots),
+health-tech (Nirog.AI, verify a pack, BSA and creatinine clearance calculators, partner portal), patients (portal hub), 404.
+Patient portals: us/ (English) and py/ (Spanish), each with index (medicines, how it works, country rules, questions),
+request (six-step physician request), my-care (dose reminders, refill planner, order tracking, side-effect report).
+
+## Rules kept
+- No invented facts: Bio Pharma history, certificates, leadership, market statuses, contacts are [brackets] or yellow Placeholder boxes.
+- Patient story videos (video/story-1..3.mp4 + .vtt) are FICTIONAL SAMPLES made with ffmpeg from the pot poster, labelled on screen, in captions and on the page. Replace with real, consented, MLR-reviewed stories before launch (STORIES in tools/build.py).
+- Bio Pharma facts on home and about come only from biopharmabd.com/manufacturing/quality-control and Alam's screenshot of it (read 16 Dec 2026): since 1999 (site description), GLP QC lab and its instruments, cleanroom and utilities, QMS reviews, six BE products at a US-FDA-approved CRO, MD and CEO Dr Lokiat Ullah (parent). BHS CEO Monjurul Alam (Alam, 17 Dec). Certificates, milestone years, CRO name and accepting regulators stay placeholders.
+- Xlimo-R (retatrutide) is shown only as a pipeline item on the company site, never in a portal and never orderable.
+- Every portal product carries an editable availability note (US: FDA personal importation and patents).
+- Portal product lists live in PORTAL_PRODUCTS in tools/build.py for the company to set.
+- Calculators show formula, inputs and units; device and HCP-gate caveats stay on the page.
+- Nothing is sent anywhere. Forms validate and say they are a preview. Reminders, refills and the dose grid stay in localStorage.
+
+## Demo values
+Order tracking: reference BHS-DEMO, code 123456. Verify a pack: BHS-DEMO-0001.
+
+## Checked here
+jsdom checks on all 14 pages: no script errors, one h1, labels and error slots, links, anchors and assets, copy rules,
+wizard validation, reminders, refill date, tracking demo, calculators (BSA 1.82 m2 at 170 cm/70 kg; CrCl 78 mL/min),
+pipeline filter, product dialog, no pipeline product in the portals. Colour contrast of the main pairs is 4.7:1 or better.
+NOT checked: a real browser (none available in this cloud session), so the 3D scene and layouts have not been seen on screen.
+
+## Images
+From the client's uploads: logo (flat version, background removed), Osimo bottle, Xlimo-T pre-filled syringe
+(cropped clear of a share-button overlay), Xlimo-R carton, silver hex-pot concept, capsule-pot poster.
+The Xlimo-T carton photo had a screenshot share button over it and was left out; a clean original would replace the syringe shot.

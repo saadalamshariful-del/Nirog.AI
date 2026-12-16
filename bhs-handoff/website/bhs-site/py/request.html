@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitud médica: BHS Acceso para Pacientes</title>
+<meta name="description" content="Para médicos tratantes. Toma unos diez minutos; tenga la receta a mano.">
+<meta name="theme-color" content="#f4f7f6">
+<meta property="og:title" content="Solicitud médica: BHS Acceso para Pacientes">
+<meta property="og:description" content="Para médicos tratantes. Toma unos diez minutos; tenga la receta a mano.">
+<meta property="og:image" content="https://bhsplc.com/img/poster.jpg">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bhsplc.com/py/request.html">
+<meta property="og:url" content="https://bhsplc.com/py/request.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bio Health Sciences">
+<meta property="og:locale" content="es_PY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solicitud médica: BHS Acceso para Pacientes">
+<link rel="alternate" hreflang="en-US" href="https://bhsplc.com/us/request.html">
+<link rel="alternate" hreflang="es-PY" href="https://bhsplc.com/py/request.html">
+<link rel="alternate" hreflang="x-default" href="https://bhsplc.com/us/request.html">
+<link rel="icon" type="image/png" href="../img/logo-64.png">
+<link rel="apple-touch-icon" href="../img/logo-180.png">
+<link rel="stylesheet" href="../css/bhs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bhsplc.com/"}, {"@type": "ListItem", "position": 2, "name": "Patient access", "item": "https://bhsplc.com/patients.html"}, {"@type": "ListItem", "position": 3, "name": "PY portal", "item": "https://bhsplc.com/py/"}, {"@type": "ListItem", "position": 4, "name": "Solicitud médica", "item": "https://bhsplc.com/py/request.html"}]}</script>
+</head>
+<body><a class="skip" href="#main">Saltar al contenido</a>
+<div class="portal-bar"><div class="wrap"><a href="../index.html">Sitio corporativo de Bio Health Sciences</a><a href="../us/index.html" hreflang="en" lang="en">United States (English)</a></div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">BHS Acceso para Pacientes<small>Paraguay</small></span></a>
+  <nav class="nav nav-desktop" aria-label="Portal"><ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#medicines">Medicamentos</a></li><li><a href="request.html" aria-current=page>Para médicos</a></li><li><a href="my-care.html">Mis medicamentos</a></li><li><a href="my-care.html#track">Seguir un pedido</a></li><li><a class="nav-cta" href="my-care.html#report">Reportar un efecto adverso</a></li></ul></nav>
+  <details class="nav nav-toggle"><summary>Menú</summary><nav aria-label="Portal, small screens"><ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#medicines">Medicamentos</a></li><li><a href="request.html" aria-current=page>Para médicos</a></li><li><a href="my-care.html">Mis medicamentos</a></li><li><a href="my-care.html#track">Seguir un pedido</a></li><li><a class="nav-cta" href="my-care.html#report">Reportar un efecto adverso</a></li></ul></nav></details>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><span class="country-tag">Paraguay</span><h1 style="margin-top:var(--s4)">Solicitud médica</h1><p class="lede">Para médicos tratantes. Toma unos diez minutos; tenga la receta a mano.</p></div></section>
+<section class="section" style="padding-top:0"><div class="wrap split">
+  <form class="panel" id="npa-form" data-sent="Versión preliminar: no se envió nada. En el servicio real, nuestro equipo revisa la solicitud y responde por correo." novalidate>
+    <ol class="stepper" aria-label="Solicitud médica"><li>Quién solicita</li><li>Medicamento</li><li>Médico</li><li>Paciente</li><li>Documentos</li><li>Revisión</li></ol>
+    <fieldset class="form-step"><h2>Quién solicita</h2>
+      <div class="field"><label for="role">Soy</label><select id="role" required data-review="Soy"><option value="">Elija una opción</option><option value="physician">El médico tratante</option><option value="pharmacist">Farmacéutico hospitalario, para el médico tratante</option><option value="patient">Paciente o cuidador</option></select><p class="error" id="role-err"></p></div>
+      <p class="notice notice-info small" id="patient-note" hidden>Las solicitudes las hace el médico tratante. Puede compartir esta página con su médico y usar Mis medicamentos para recordatorios y seguimiento. <a href="my-care.html">Abrir mis medicamentos</a></p>
+      <div class="actions"><button class="btn btn-primary" type="button" data-go="next">Continuar</button></div></fieldset>
+    <fieldset class="form-step"><h2>Medicamento</h2>
+      <div class="field"><label for="product">Medicamento</label><select id="product" required data-review="Medicamento"><option value="">Elija un medicamento</option><option value="osimo">Osimo, Osimertinib 80 mg</option><option value="xlimo-t">Xlimo-T, Tirzepatida 5 mg/0,5 mL</option></select><p class="error" id="product-err"></p></div>
+      <div class="row-2"><div class="field"><label for="qty">Número de envases</label><input id="qty" type="number" required data-review="Número de envases" min="1" max="24" inputmode="numeric"><p class="error" id="qty-err"></p></div><div class="field"><label for="needed">Se necesita para</label><input id="needed" type="date" data-review="Se necesita para" ><p class="error" id="needed-err"></p></div></div>
+      <div class="actions"><button class="btn btn-quiet" type="button" data-go="back">Atrás</button><button class="btn btn-primary" type="button" data-go="next">Continuar</button></div></fieldset>
+    <fieldset class="form-step"><h2>Médico</h2>
+      <div class="row-2"><div class="field"><label for="ph-name">Nombre completo</label><input id="ph-name" type="text" required data-review="Nombre completo" autocomplete="name"><p class="error" id="ph-name-err"></p></div><div class="field"><label for="ph-email">Correo electrónico</label><p class="hint" id="ph-email-hint">En el servicio real enviamos un código a este correo para confirmarlo, y nuestro equipo verifica la matrícula manualmente.</p><input id="ph-email" type="email" required aria-describedby="ph-email-hint" data-review="Correo electrónico" autocomplete="email"><p class="error" id="ph-email-err"></p></div>
+      <div class="field"><label for="ph-phone">Teléfono</label><input id="ph-phone" type="tel" data-review="Teléfono" autocomplete="tel"><p class="error" id="ph-phone-err"></p></div><div class="field"><label for="ph-lic">Número de matrícula</label><input id="ph-lic" type="text" required data-review="Número de matrícula" ><p class="error" id="ph-lic-err"></p></div><div class="field"><label for="ph-body">Entidad que otorga la matrícula</label><input id="ph-body" type="text" required data-review="Entidad que otorga la matrícula" ><p class="error" id="ph-body-err"></p></div><div class="field"><label for="ph-hosp">Hospital o clínica</label><input id="ph-hosp" type="text" data-review="Hospital o clínica" autocomplete="organization"><p class="error" id="ph-hosp-err"></p></div></div>
+      <div class="actions"><button class="btn btn-quiet" type="button" data-go="back">Atrás</button><button class="btn btn-primary" type="button" data-go="next">Continuar</button></div></fieldset>
+    <fieldset class="form-step"><h2>Paciente</h2>
+      <div class="row-2"><div class="field"><label for="pt-init">Iniciales del paciente</label><input id="pt-init" type="text" required data-review="Iniciales del paciente" maxlength="4" autocomplete="off"><p class="error" id="pt-init-err"></p></div><div class="field"><label for="pt-yob">Año de nacimiento</label><input id="pt-yob" type="number" required data-review="Año de nacimiento" min="1900" max="2026" inputmode="numeric"><p class="error" id="pt-yob-err"></p></div></div>
+      <div class="field"><label for="pt-dx">Diagnóstico</label><input id="pt-dx" type="text" required data-review="Diagnóstico" ><p class="error" id="pt-dx-err"></p></div>
+      <div class="field"><label class="check"><input id="pt-consent" type="checkbox" required>El paciente (o su representante legal) acepta que sus datos se compartan con Bio Health Sciences para esta solicitud. [Versión y enlace del consentimiento, del área Legal]</label><p class="error" id="pt-consent-err"></p></div>
+      <div class="actions"><button class="btn btn-quiet" type="button" data-go="back">Atrás</button><button class="btn btn-primary" type="button" data-go="next">Continuar</button></div></fieldset>
+    <fieldset class="form-step"><h2>Documentos</h2><p class="hint small muted">PDF o imagen. En esta versión preliminar, los archivos quedan en su navegador.</p>
+      <div class="field"><label for="doc-rx">Receta</label><input id="doc-rx" type="file" required data-review="Receta" accept=".pdf,image/*"><p class="error" id="doc-rx-err"></p></div><div class="field"><label for="doc-permit">Permiso o autorización de importación, si se requiere</label><input id="doc-permit" type="file" data-review="Permiso o autorización de importación, si se requiere" accept=".pdf,image/*"><p class="error" id="doc-permit-err"></p></div><div class="field"><label for="doc-other">Otros documentos</label><input id="doc-other" type="file" data-review="Otros documentos" accept=".pdf,image/*" multiple><p class="error" id="doc-other-err"></p></div>
+      <div class="actions"><button class="btn btn-quiet" type="button" data-go="back">Atrás</button><button class="btn btn-primary" type="button" data-go="next">Continuar</button></div></fieldset>
+    <fieldset class="form-step"><h2>Revisar y enviar</h2><dl class="facts" id="review-list"></dl>
+      <div class="field" style="margin-top:var(--s5)"><label class="check"><input id="confirm" type="checkbox" required>Confirmo que la información es correcta a mi leal saber.</label><p class="error" id="confirm-err"></p></div>
+      <div class="actions"><button class="btn btn-quiet" type="button" data-go="back">Atrás</button><button class="btn btn-primary" type="submit">Enviar solicitud</button></div>
+      <p class="status" role="status"></p></fieldset>
+  </form>
+  <aside><div class="notice notice-info" style="margin-bottom:var(--s5)"><h2 style="font-size:var(--t-h3)">Tenga a mano</h2><ul class="small"><li>La receta firmada</li><li>Su número de matrícula</li><li>El permiso de importación, si se requiere</li><li>El consentimiento del paciente</li></ul><button class="btn btn-quiet no-print" type="button" onclick="print()">Imprimir esta lista</button></div>
+  <div class="panel rule-card"><h2 style="font-size:var(--t-h3)">Antes de una solicitud en Paraguay</h2><dl><dt>Vía</dt><dd>[A confirmar con Asuntos Regulatorios: autorización de importación de DINAVISA u otra vía]</dd><dt>Quién puede solicitar</dt><dd>Médico tratante con matrícula en Paraguay</dd><dt>Documentos</dt><dd>[Receta, matrícula del médico y permisos requeridos]</dd><dt>Plazo</dt><dd>[A confirmar]</dd><dt>Última revisión</dt><dd>[Fecha]</dd></dl></div>
+  <p class="small muted" style="margin-top:var(--s4)">El suministro está sujeto a la ley de Paraguay, a una receta válida y, cuando corresponda, a la autorización de DINAVISA. Nada en este sitio es consejo médico.</p></aside>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">BHS Acceso para Pacientes<small>Paraguay</small></span></a>
+      <p class="small" style="margin-top:var(--s4)">El suministro está sujeto a la ley de Paraguay, a una receta válida y, cuando corresponda, a la autorización de DINAVISA. Nada en este sitio es consejo médico.</p><p><a class="adr-link" href="my-care.html#report">Reportar un efecto adverso</a></p></div>
+    <div><h2>Medicamentos</h2><ul><li><a href="index.html#medicines">Medicamentos disponibles en este portal</a></li></ul></div>
+    <div><h2>Para médicos</h2><ul><li><a href="request.html">Iniciar solicitud médica</a></li><li><a href="index.html#rules">Reglas del país</a></li></ul></div>
+    <div><h2>Mis medicamentos</h2><ul><li><a href="my-care.html">Abrir mis medicamentos</a></li><li><a href="my-care.html#track">Seguir un pedido</a></li></ul></div>
+  </div>
+  <p class="legal small">Versión preliminar para revisión interna, no publicar. Todo el texto necesita revisión regulatoria, médica y legal, y la traducción, revisión por un hablante nativo. [Company address, licence numbers, privacy notice]</p>
+</div></footer>
+<script src="../js/site.js" defer></script>
+</body></html>

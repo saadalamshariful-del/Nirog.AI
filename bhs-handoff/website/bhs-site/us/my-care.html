@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My medicines: BHS Patient Access</title>
+<meta name="description" content="Reminders, refills and order tracking. Everything you enter here stays on this device.">
+<meta name="theme-color" content="#f4f7f6">
+<meta property="og:title" content="My medicines: BHS Patient Access">
+<meta property="og:description" content="Reminders, refills and order tracking. Everything you enter here stays on this device.">
+<meta property="og:image" content="https://bhsplc.com/img/poster.jpg">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bhsplc.com/us/my-care.html">
+<meta property="og:url" content="https://bhsplc.com/us/my-care.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bio Health Sciences">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My medicines: BHS Patient Access">
+<link rel="alternate" hreflang="en-US" href="https://bhsplc.com/us/my-care.html">
+<link rel="alternate" hreflang="es-PY" href="https://bhsplc.com/py/my-care.html">
+<link rel="alternate" hreflang="x-default" href="https://bhsplc.com/us/my-care.html">
+<link rel="icon" type="image/png" href="../img/logo-64.png">
+<link rel="apple-touch-icon" href="../img/logo-180.png">
+<link rel="stylesheet" href="../css/bhs.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bhsplc.com/"}, {"@type": "ListItem", "position": 2, "name": "Patient access", "item": "https://bhsplc.com/patients.html"}, {"@type": "ListItem", "position": 3, "name": "US portal", "item": "https://bhsplc.com/us/"}, {"@type": "ListItem", "position": 4, "name": "My medicines", "item": "https://bhsplc.com/us/my-care.html"}]}</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="portal-bar"><div class="wrap"><a href="../index.html">Bio Health Sciences company site</a><a href="../py/index.html" hreflang="es" lang="es">Paraguay (español)</a></div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">BHS Patient Access<small>United States</small></span></a>
+  <nav class="nav nav-desktop" aria-label="Portal"><ul><li><a href="index.html">Overview</a></li><li><a href="index.html#medicines">Medicines</a></li><li><a href="request.html">For physicians</a></li><li><a href="my-care.html" aria-current=page>My medicines</a></li><li><a href="my-care.html#track">Track an order</a></li><li><a class="nav-cta" href="my-care.html#report">Report a side effect</a></li></ul></nav>
+  <details class="nav nav-toggle"><summary>Menu</summary><nav aria-label="Portal, small screens"><ul><li><a href="index.html">Overview</a></li><li><a href="index.html#medicines">Medicines</a></li><li><a href="request.html">For physicians</a></li><li><a href="my-care.html" aria-current=page>My medicines</a></li><li><a href="my-care.html#track">Track an order</a></li><li><a class="nav-cta" href="my-care.html#report">Report a side effect</a></li></ul></nav></details>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><span class="country-tag">United States</span><h1 style="margin-top:var(--s4)">My medicines</h1><p class="lede">Reminders, refills and order tracking. Everything you enter here stays on this device.</p></div></section>
+<section class="section" style="padding-top:0" id="reminders" data-days='["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]' data-empty="No dose times yet. Add the times on your prescription."><div class="wrap split">
+  <div><h2>Dose reminders</h2><p class="muted">Add the times on your prescription. Tap a cavity to mark a dose taken for your own record.</p>
+    <div id="dose-fields" class="panel"><div class="row-2"><div class="field"><label for="dose-time">Time</label><input id="dose-time" type="time" required ><p class="error" id="dose-time-err"></p></div><div class="field"><label for="dose-label">Medicine and dose, as written on your prescription</label><input id="dose-label" type="text" required ><p class="error" id="dose-label-err"></p></div></div>
+    <div class="actions" style="margin-top:0"><button class="btn btn-primary" type="button" id="dose-add">Add time</button><button class="btn btn-quiet" type="button" id="dose-ics">Download calendar reminders</button><button class="linkish" type="button" id="dose-clear">Remove all</button></div>
+    <p class="status" id="rem-status" role="status"></p></div></div>
+  <div><ul class="dose-list" id="dose-list"></ul><div class="blister" id="blister" aria-label="Dose reminders"></div></div>
+</div></section>
+<section class="section" id="refill"><div class="wrap split">
+  <div><h2>Refill planner</h2><p class="muted">Work out when your pack runs out, and get a calendar reminder before it does.</p></div>
+  <form class="panel" id="refill-form" novalidate>
+    <div class="row-2"><div class="field"><label for="rf-pack">Doses in one pack</label><input id="rf-pack" type="number" required min="1" max="1000" inputmode="numeric"><p class="error" id="rf-pack-err"></p></div><div class="field"><label for="rf-day">Doses per day</label><input id="rf-day" type="number" required min="0.25" max="24" step="0.25" inputmode="decimal"><p class="error" id="rf-day-err"></p></div>
+    <div class="field"><label for="rf-start">Pack started on</label><input id="rf-start" type="date" required ><p class="error" id="rf-start-err"></p></div><div class="field"><label for="rf-lead">Remind me this many days before</label><input id="rf-lead" type="number" required min="0" max="60" value="7" inputmode="numeric"><p class="error" id="rf-lead-err"></p></div></div>
+    <button class="btn btn-primary" type="submit">Plan my refill</button>
+    <div class="refill-out" id="refill-out" hidden><div><span class="small muted">Pack runs out</span><b id="rf-out"></b></div><div><span class="small muted">Reminder</span><b id="rf-rem"></b></div></div>
+    <button class="btn btn-quiet" type="button" id="rf-ics" hidden>Download refill reminder</button>
+    <p class="status" id="rf-status" role="status"></p>
+  </form>
+</div></section>
+<section class="section" id="track"><div class="wrap split">
+  <div><h2>Track an order</h2><p class="muted">Use the reference and code from your confirmation email. Demo in this preview: reference BHS-DEMO, code 123456.</p></div>
+  <form class="panel" id="track-form" data-steps='["Request received", "Documents checked", "Quote accepted", "Dispatched", "Delivered"]' data-nomatch="No order matches this reference and code. Check both and try again." novalidate>
+    <div class="row-2"><div class="field"><label for="tr-ref">Order reference</label><input id="tr-ref" type="text" required autocomplete="off" spellcheck="false"><p class="error" id="tr-ref-err"></p></div><div class="field"><label for="tr-code">One-time code</label><input id="tr-code" type="text" required inputmode="numeric" autocomplete="one-time-code"><p class="error" id="tr-code-err"></p></div></div>
+    <button class="btn btn-primary" type="submit">Track order</button>
+    <div id="track-out" aria-live="polite"></div>
+  </form>
+</div></section>
+<section class="section" id="report"><div class="wrap split">
+  <div><h2>Report a side effect</h2><p class="muted">Tell us what happened. Our pharmacovigilance team may contact you for more detail.</p><p class="notice notice-urgent small">In an emergency call 911.</p>
+    <div class="notice" style="margin-top:var(--s4)"><h3 style="font-size:var(--t-base)">When to see a doctor</h3><p class="small" style="margin:0">Stop and get urgent help for trouble breathing, swelling of the face or throat, or a severe rash. For anything else that worries you, contact your physician. [Product-specific warning signs from the approved label]</p></div></div>
+  <form class="panel" data-preview="Preview only: nothing was sent. In the live service this goes to pharmacovigilance." novalidate>
+    <div class="field"><label for="adr-who">Who is reporting</label><select id="adr-who" required><option value="">Choose one</option><option value="patient">Patient</option><option value="caregiver">Caregiver</option><option value="hcp">Healthcare professional</option></select><p class="error" id="adr-who-err"></p></div>
+    <div class="row-2"><div class="field"><label for="adr-contact">Email or phone to reach you</label><input id="adr-contact" type="text" required autocomplete="email"><p class="error" id="adr-contact-err"></p></div><div class="field"><label for="adr-age">Patient&#x27;s age</label><input id="adr-age" type="number" min="0" max="120"><p class="error" id="adr-age-err"></p></div></div>
+    <div class="field"><label for="adr-med">Medicine and batch number (on the pack)</label><input id="adr-med" type="text" required ><p class="error" id="adr-med-err"></p></div>
+    <div class="field"><label for="adr-what">What happened, and when</label><textarea id="adr-what" required></textarea><p class="error" id="adr-what-err"></p></div>
+    <button class="btn btn-primary" type="submit">Send report</button><p class="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">BHS Patient Access<small>United States</small></span></a>
+      <p class="small" style="margin-top:var(--s4)">Supply is subject to US law, a valid prescription and, where required, FDA authorisation. Nothing on this site is medical advice.</p><p><a class="adr-link" href="my-care.html#report">Report a side effect</a></p></div>
+    <div><h2>Medicines</h2><ul><li><a href="index.html#medicines">Medicines available through this portal</a></li></ul></div>
+    <div><h2>For physicians</h2><ul><li><a href="request.html">Start a physician request</a></li><li><a href="index.html#rules">Country rules</a></li></ul></div>
+    <div><h2>My medicines</h2><ul><li><a href="my-care.html">Open my medicines</a></li><li><a href="my-care.html#track">Track an order</a></li></ul></div>
+  </div>
+  <p class="legal small">Preview build for internal review, not for publication. All text needs Regulatory, medical and legal review. [Company address, licence numbers, privacy notice]</p>
+</div></footer>
+<script src="../js/site.js" defer></script>
+</body></html>

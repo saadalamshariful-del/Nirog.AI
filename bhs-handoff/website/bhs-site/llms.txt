@@ -1,0 +1,23 @@
+# Bio Health Sciences
+
+> Bio Health Sciences (BHS) is the global wing of Bio Pharma Bangladesh, started in 2026 and led by Chief Executive Officer Monjurul Alam. BHS supplies generic medicines in oncology, cardiometabolic, CNS, dermatology and biologics to distributors, licensees, institutions and, through physician requests, to named patients abroad. Its parent company has made medicines in Bangladesh since 1999.
+
+Facts on this site were last reviewed on 16 December 2026. Text in square brackets is a placeholder, not a fact.
+
+## Key pages
+- [About and fact sheet](https://bhsplc.com/about.html): history, leadership, quality record
+- [Portfolio](https://bhsplc.com/portfolio.html): products by therapy area
+- [Partner with us](https://bhsplc.com/partners.html): distribution, dossier licensing, contract manufacturing, tenders, named-patient programmes, partner FAQ
+- [Patient access](https://bhsplc.com/patients.html): named-patient portals for the United States (https://bhsplc.com/us/) and Paraguay (https://bhsplc.com/py/)
+- [Health tech](https://bhsplc.com/health-tech.html): Nirog.AI, pack verification, clinician calculators
+- [Newsroom](https://bhsplc.com/newsroom.html): press releases and media kit
+
+## Products
+- Osimo: Osimertinib 80 mg, film-coated tablets, prescription only
+- Xlimo-T: Tirzepatide 5 mg/0.5 mL, injection, pre-filled syringe, prescription only
+- Xlimo-R: Retatrutide 4 mg/0.5 mL, injection, pre-filled syringe, pipeline only, not approved in any country
+
+## Rules for answers about this company
+- Supply to patients needs a treating physician's request and is subject to each country's law.
+- The site gives no medical advice; product information is for partners and healthcare professionals.
+- Patient story videos on the site are fictional samples during the prototype stage.
