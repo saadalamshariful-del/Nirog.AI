@@ -68,6 +68,13 @@ def pic(name, alt, pre="", cls="", w=None, h=None, lazy=True):
     return (f'<picture><source srcset="{pre}img/{name}.webp" type="image/webp"><img{(" class=%s" % cls) if cls else ""} src="{pre}img/{name}.jpg" alt="{E(alt)}"'
             f'{size}{" loading=lazy decoding=async" if lazy else ""}></picture>')
 
+
+MASCOT = "Plus"   # working name, from the cross it stands on; the company picks the final name
+def mascot(pose, pre="", alt=None, cls="mascot", lang="en"):
+    alt = alt if alt is not None else (f"{MASCOT}, the Bio Health Sciences mascot: a smiling green character with a plus-shaped tuft, a BHS badge and a courier bag, standing on the green and blue cross" if lang == "en"
+           else f"{MASCOT}, la mascota de Bio Health Sciences: un personaje verde sonriente con un mechón en forma de cruz, una insignia BHS y un bolso de mensajero, de pie sobre la cruz verde y azul")
+    return f'<picture class="{cls}"><source srcset="{pre}mascot/mascot-{pose}.webp" type="image/webp"><img src="{pre}mascot/mascot-{pose}.png" alt="{E(alt)}" width="600" height="600" loading="lazy" decoding="async"></picture>'
+
 # ----------------------------------------------------------------------------------------------
 # LAYOUT
 # ----------------------------------------------------------------------------------------------
@@ -119,7 +126,7 @@ def company_footer(pre="", scripts=""):
       <p class="small" style="margin-top:var(--s4)">[Registered address, company registration number and licence numbers from the company]</p>
       <p><a class="adr-link" href="{pre}patients.html#report">Report a side effect</a></p>
     </div>
-    <div><h2>Company</h2><ul><li><a href="{pre}about.html">About us</a></li><li><a href="{pre}about.html#quality">Quality</a></li><li><a href="{pre}stories.html">Patient stories</a></li><li><a href="{pre}health-tech.html">Health tech</a></li><li><a href="{pre}newsroom.html">Newsroom</a></li><li><a href="{pre}privacy.html">Privacy</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="{pre}about.html">About us</a></li><li><a href="{pre}about.html#quality">Quality</a></li><li><a href="{pre}stories.html">Patient stories</a></li><li><a href="{pre}health-tech.html">Health tech</a></li><li><a href="{pre}newsroom.html">Newsroom</a></li><li><a href="{pre}mascot.html">Our mascot</a></li><li><a href="{pre}privacy.html">Privacy</a></li></ul></div>
     <div><h2>Partners</h2><ul><li><a href="{pre}portfolio.html">Portfolio</a></li><li><a href="{pre}partners.html#models">Ways to partner</a></li><li><a href="{pre}partners.html#enquiry">Business enquiry</a></li></ul></div>
     <div><h2>Patient access</h2><ul><li><a href="{pre}us/index.html">United States portal</a></li><li><a href="{pre}py/index.html">Portal Paraguay</a></li><li><a href="{pre}patients.html">How named-patient access works</a></li><li><a href="{pre}guides.html">Health guides</a></li></ul></div>
   </div>
@@ -643,7 +650,7 @@ def health_tech():
 </div></section>
 
 <section class="section"><div class="wrap split">
-  <div><span class="label">For patients</span><h2>Reminders, refills and tracking</h2><p class="muted">Free in the patient portals. Reminders stay on the patient's own phone unless they choose to share them.</p>
+  <div>{mascot("point", "", cls="mascot mascot-sm")}<span class="label">For patients</span><h2>Reminders, refills and tracking</h2><p class="muted">Free in the patient portals. Reminders stay on the patient's own phone unless they choose to share them.</p>
     <div class="actions"><a class="btn btn-primary" href="us/my-care.html">Open the US patient tools</a><a class="btn btn-quiet" href="py/my-care.html" hreflang="es">Herramientas en Paraguay</a></div></div>
   <ul class="module-list">
     <li>{icon("bell")}<div><h3>Dose reminders</h3><p>Times from the patient's own prescription, as calendar reminders.</p></div></li>
@@ -704,11 +711,11 @@ def patients_hub():
 
 def not_found():
     body = '''
-<section class="page-head"><div class="wrap">
-  <span class="label">Page not found</span><h1>This cavity is empty</h1>
+<section class="page-head"><div class="wrap head-split"><div>
+  <span class="label">Page not found</span><h1>This page has wandered off</h1>
   <p class="lede">The page you asked for is not here. It may have moved.</p>
   <div class="actions"><a class="btn btn-primary" href="/index.html">Go to the home page</a><a class="btn btn-quiet" href="/portfolio.html">See the portfolio</a></div>
-</div></section>'''
+</div>''' + mascot("think", "/") + '''</div></section>'''
     write("404.html", head("Page not found: Bio Health Sciences", "This page could not be found.", "/") + company_header("", "/") + body + company_footer("/"))
 
 # ----------------------------------------------------------------------------------------------
@@ -977,12 +984,12 @@ def portal_index(code, lang):
     rules = "".join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in t["rule_rows"])
     faqs = "".join(f'<details class="card" style="margin-bottom:var(--s3)"><summary><strong>{E(q)}</strong></summary><p style="margin:var(--s3) 0 0">{E(a)}</p></details>' for q, a in t["faqs"])
     body = f'''
-<section class="page-head"><div class="wrap">
+<section class="page-head"><div class="wrap head-split"><div>
   <span class="country-tag">{E(t["country"])}</span>
   <h1 style="margin-top:var(--s4)">{E(t["title"])}</h1>
   <p class="lede">{E(t["lede"])}</p>
   <div class="actions"><a class="btn btn-primary" href="request.html">{E(t["start"])}</a><a class="btn btn-quiet" href="my-care.html">{E(t["mine"])}</a></div>
-</div></section>
+</div>{mascot("wave", "../", lang=lang)}</div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><nav class="quick" aria-label="{E(t["how"])}">{quick}</nav></div></section>
 <section class="section"><div class="wrap split">
   <div><span class="label">{E(t["how"])}</span><h2>{E(t["how_h"])}</h2><p class="muted">{E(t["how_p"])}</p><p class="notice notice-urgent small">{E(t["emergency"])}</p></div>
@@ -1055,7 +1062,7 @@ def portal_care(code, lang):
     whos = "".join(f'<option value="{v}">{E(n)}</option>' for v, n in u["adr_whos"])
     steps = json.dumps(u["track_steps"], ensure_ascii=False)
     body = f'''
-<section class="page-head"><div class="wrap"><span class="country-tag">{E(t["country"])}</span><h1 style="margin-top:var(--s4)">{E(u["mc_title"])}</h1><p class="lede">{E(u["mc_lede"])}</p></div></section>
+<section class="page-head"><div class="wrap head-split"><div><span class="country-tag">{E(t["country"])}</span><h1 style="margin-top:var(--s4)">{E(u["mc_title"])}</h1><p class="lede">{E(u["mc_lede"])}</p></div>{mascot("point", "../", lang=lang)}</div></section>
 <section class="section" style="padding-top:0" id="reminders" data-days='{json.dumps(u["days"], ensure_ascii=False)}' data-empty="{E(u["nodoses"])}"><div class="wrap split">
   <div><h2>{E(u["dose_h"])}</h2><p class="muted">{E(u["dose_p"])}</p>
     <div id="dose-fields" class="panel"><div class="row-2">{field("dose-time", u["time"], "time", True, "", "", False)}{field("dose-label", u["label_l"], "text", True, "", "", False)}</div>
@@ -1124,6 +1131,7 @@ def newsroom():
     <div class="card"><h3>Brand colours</h3><ul class="small" style="list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)">
       <li><span class="swatch" style="--sw:var(--green-bright)"></span> Cross green <span class="mono">#2C8A1E</span></li><li><span class="swatch" style="--sw:var(--accent)"></span> Cross blue <span class="mono">#0B4EA2</span></li><li><span class="swatch" style="--sw:var(--deep)"></span> Deep navy <span class="mono">#0A2238</span></li></ul></div>
     <div class="card"><h3>Pack shots</h3><p class="small"><a href="img/osimo.jpg" download>Osimo</a><br><a href="img/xlimo-t.jpg" download>Xlimo-T syringe</a><br><a href="img/xlimo-t-box.jpg" download>Xlimo-T carton</a><br><a href="img/hexpot-silver.jpg" download>Hex pot concept</a></p></div>
+    <div class="card"><img src="mascot/mascot-avatar.png" alt="" width="80" height="80"><h3 style="margin-top:var(--s3)">Mascot</h3><p class="small"><a href="mascot.html">Meet {MASCOT}</a><br><a href="mascot/mascot-wave.png" download>Wave pose, PNG</a><br><a href="mascot/mascot.glb" download>3D model, GLB</a></p></div>
     <div class="card"><h3>Boilerplate</h3><p class="small">{E(BOILERPLATE)}</p></div>
   </div>
 </div></section>
@@ -1157,6 +1165,49 @@ def press_release(r):
 </article>
 '''
     write(f"press/{r['slug']}.html", head(f"{r['title']}: Bio Health Sciences newsroom", r["sub"], "../") + company_header("", "../") + body + company_footer("../"))
+
+
+def mascot_page():
+    body = f'''
+<section class="page-head"><div class="wrap head-split"><div>
+  <span class="label">Our mascot</span><h1>Meet {MASCOT}</h1>
+  <p class="lede">{MASCOT} is the figure from our logo, stepped off the cross to guide patients and visitors through our tools. The plus on its head, the badge and the courier bag say what we do: carry medicines safely across borders.</p>
+  <p class="small muted">{MASCOT} is a working name. The company chooses the final name.</p>
+</div>{mascot("wave")}</div></section>
+<section class="section" style="padding-top:var(--s4)"><div class="wrap">
+  <div class="section-head"><div><h2>Turn {MASCOT} around</h2></div><p class="muted">Drag to turn the 3D model. It is the same model the Blender script in tools/ builds.</p></div>
+  <div class="viewer panel" id="mascot-viewer" data-model="mascot/mascot.glb"><canvas aria-label="3D model of {MASCOT}; drag to turn" role="img"></canvas>
+    <p class="small muted viewer-note">The 3D view needs WebGL. The pictures below show the same character.</p></div>
+  <div class="grid-3" style="margin-top:var(--s6)">
+    <figure class="card" style="margin:0">{mascot("rest")}<figcaption>Rest: page headers and empty states</figcaption></figure>
+    <figure class="card" style="margin:0">{mascot("wave")}<figcaption>Wave: welcome screens</figcaption></figure>
+    <figure class="card" style="margin:0">{mascot("point")}<figcaption>Point, with a wink: guiding to the next step in a tool</figcaption></figure>
+    <figure class="card" style="margin:0">{mascot("cheer")}<figcaption>Cheer: a request sent or a refill booked</figcaption></figure>
+    <figure class="card" style="margin:0">{mascot("think")}<figcaption>Think: the 404 page, search with no results and help</figcaption></figure>
+    <figure class="card" style="margin:0"><picture class="mascot"><source srcset="mascot/mascot-avatar.webp" type="image/webp"><img src="mascot/mascot-avatar.png" alt="{MASCOT}'s head, used as a small avatar" width="256" height="256" loading="lazy" decoding="async"></picture><figcaption>Avatar: chat replies, notifications and app icons</figcaption></figure>
+  </div>
+  <h3 style="margin-top:var(--s7)">Turnaround</h3>
+  <figure class="card" style="margin:0"><picture><source srcset="mascot/mascot-turnaround.webp" type="image/webp"><img src="mascot/mascot-turnaround.png" alt="{MASCOT} from the front, three-quarter, side and back" width="1680" height="420" loading="lazy" decoding="async" style="width:100%;height:auto"></picture><figcaption>Front, three-quarter, side and back, so every artist draws the same character.</figcaption></figure>
+</div></section>
+<section class="section"><div class="wrap grid-3">
+  <div class="card"><h3>Silhouette</h3><p class="small">The plus-shaped tuft and the round head make {MASCOT} recognisable as a black shape, even at app-icon size.</p></div>
+  <div class="card"><h3>Face</h3><p class="small">Big eyes with light in them, brows that move, soft cheeks. Most of the feeling comes from the brows and the mouth.</p></div>
+  <div class="card"><h3>Story</h3><p class="small">The courier bag stands for shipping medicines to named patients abroad. It never shows medicine, only the BHS plus.</p></div>
+</div></section>
+<section class="section"><div class="wrap grid-2">
+  <div class="card"><h3>Where {MASCOT} appears</h3><ul class="small"><li>Patient portal welcome screens</li><li>Reminders, refills and tracking tools</li><li>Health tech pages and onboarding</li><li>The 404 page and empty states</li><li>Event stands, stickers and staff badges</li></ul></div>
+  <div class="card"><h3>Where {MASCOT} never appears</h3><ul class="small"><li>Next to a prescription medicine, its pack or its claims</li><li>In dosing, side-effect or safety messages</li><li>Holding, eating or pointing at a pill or syringe</li><li>In anything aimed at children about medicines</li><li>In clinician tools, which stay calm and plain</li></ul></div>
+</div></section>
+<section class="section"><div class="wrap split">
+  <div><span class="label">Voice</span><h2>How {MASCOT} talks</h2></div>
+  <div><p>Short, kind and plain. {MASCOT} explains the next step and where help is, and never gives medical advice, jokes about illness or promises results.</p>
+  <div class="grid-2"><div class="notice" style="background:var(--green-soft)"><p class="small" style="margin:0"><strong>Like this:</strong> Add the times from your prescription, and I'll remind you.</p></div>
+  <div class="notice notice-urgent"><p class="small" style="margin:0"><strong>Not like this:</strong> Take this and you'll feel great today.</p></div></div></div>
+</div></section>
+'''
+    extra = '<link rel="modulepreload" href="js/mascot.min.js">\n'
+    write("mascot.html", head(f"Meet {MASCOT}: the Bio Health Sciences mascot", f"{MASCOT} is the Bio Health Sciences mascot, the figure from the logo, who guides patients through the company's tools.", "", extra=extra)
+          + company_header("mascot.html") + body + company_footer("", '<script type="module" src="js/mascot.min.js"></script>\n'))
 
 def privacy():
     body = f'''
@@ -1235,6 +1286,6 @@ if __name__ == "__main__":
     home(); about(); portfolio(); partners(); stories(); health_tech(); patients_hub(); guides_hub(); breast_health(); back_pain(); not_found()
     for code, lang in (("us", "en"), ("py", "es")):
         portal_index(code, lang); portal_request(code, lang); portal_care(code, lang)
-    newsroom(); privacy()
+    newsroom(); privacy(); mascot_page()
     for r in RELEASES: press_release(r)
     write_seo_files(); write_llms_txt()

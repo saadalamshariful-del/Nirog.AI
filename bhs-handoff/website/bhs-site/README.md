@@ -20,6 +20,20 @@ then run `python3 tools/build.py` to regenerate every HTML file.
 - Hero: js/hero.min.js is one minified bundle (three + addons + Lenis + hero, 852 KB, 221 KB gzipped) built by tools/bundle.mjs;
   edit js/hero.js, then rebuild the bundle. The import map is gone.
 
+## Round 5 (16 Dec): mascot version 2
+- Alam found version 1 too simple. Redesigned from mascot-design principles (strong silhouette, readable face, a prop that tells the brand story):
+  plus-shaped tuft, big eyes with highlights, moving brows, cheeks, open-mouth expressions, white collar, BHS badge, courier bag
+  (shipping medicines across borders; it never shows medicine), mitten hands, shoes, body split along the logo's swoosh.
+- Poses: rest, wave, point (wink), cheer, think; mascot-avatar; mascot-turnaround (front, 3/4, side, back); mascot.glb (42.8k triangles, about 790 KB).
+- 404 now uses think. mascot.html shows all poses, the turnaround and design notes. Not yet seen in a real browser.
+
+## Round 4b (16 Dec): mascot version 1
+- Plus (working name): the logo's figure (green head, green-to-blue swoosh body) on the logo's cross, modelled in Blender
+  by tools/build_mascot.py (bpy 5.2.3). Renders: mascot/mascot-rest|point|wave (PNG + WebP, transparent), mascot-avatar, mascot.glb (11.4k triangles).
+- Used on the portal welcome (wave), My medicines (point), health tech patient tools, 404 (rest), media kit, and mascot.html
+  (3D turntable from js/mascot.min.js, poses, where it appears and never appears, voice).
+- DESIGN-IDEAS.md lists further ideas for the developer.
+
 ## Round 4 (16 Dec): checked on screen, design fixes, health guides
 - First look in a real browser (Chromium, 1440 and 390 px): fixed the desktop nav (wrapped and clipped, now collapses below 1240 px), the hero h1 line height and the product card image sizing in css/bhs.css.
 - New Health guides (unbranded, apart from products): guides.html, breast-health.html, back-pain.html, js/guides.js. A monthly calendar reminder and check log, and a pain diary with a print view; all kept in localStorage, nothing sent. Drawings are original. Needs medical and MLR review before launch; reviewer slots are empty.
@@ -67,3 +81,9 @@ The share buttons on the Xlimo-T carton and the purple Xlimo-R carton were paint
 would be better. The gradient logo's edge is rough on dark backgrounds, so use it on light ones until a vector or high-resolution file arrives.
 Not used yet: the white hex pot (the screenshot cuts off its base and a button covers its edge) and the team photo (waiting for Alam to say where it goes).
 Cards show the first pack image (Xlimo-T: the carton); product dialogs add a second one (Xlimo-T: the syringe) when a product has img2 and alt2 in PRODUCTS (tools/build.py).
+
+## Round 6 (16 Dec): mascot merged into the cloud project
+- Merged the website channel's site (mascot version 2, mascot page, DESIGN-IDEAS.md, js/mascot*.js, tools/build_mascot.py) with this project's
+  health guides, nav and card fixes, carton and logo images, accessibility fixes and Lighthouse and axe notes (three-way merge of tools/build.py, css/bhs.css and README.md).
+- mascot.html and the 8 pages that carry the mascot: axe 0 violations at 1440 and 390 px, no console errors, 3D viewer loads on desktop and phone.
+- The mascot sits in page headers only, never next to a medicine pack or claim. Final name still to be chosen. Still noindex; Xlimo-R still pipeline only.
