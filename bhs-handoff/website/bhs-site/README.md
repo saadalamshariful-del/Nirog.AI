@@ -20,6 +20,12 @@ then run `python3 tools/build.py` to regenerate every HTML file.
 - Hero: js/hero.min.js is one minified bundle (three + addons + Lenis + hero, 852 KB, 221 KB gzipped) built by tools/bundle.mjs;
   edit js/hero.js, then rebuild the bundle. The import map is gone.
 
+## Round 4 (16 Dec): checked on screen, design fixes, health guides
+- First look in a real browser (Chromium, 1440 and 390 px): fixed the desktop nav (wrapped and clipped, now collapses below 1240 px), the hero h1 line height and the product card image sizing in css/bhs.css.
+- New Health guides (unbranded, apart from products): guides.html, breast-health.html, back-pain.html, js/guides.js. A monthly calendar reminder and check log, and a pain diary with a print view; all kept in localStorage, nothing sent. Drawings are original. Needs medical and MLR review before launch; reviewer slots are empty.
+- DESIGN.md holds the Concept Card, checks run, idea backlog and open decisions.
+- Still noindex; Xlimo-R is still pipeline only.
+
 ## Pages
 Company site (B2B): newsroom, privacy, press/, index (scroll capsule-pot hero with the BHS label), about, portfolio (filter + product details),
 partners (ways to partner, steps, market table slot, business enquiry), stories (patient video slots),

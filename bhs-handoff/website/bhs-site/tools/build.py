@@ -118,7 +118,7 @@ def company_footer(pre="", scripts=""):
     </div>
     <div><h2>Company</h2><ul><li><a href="{pre}about.html">About us</a></li><li><a href="{pre}about.html#quality">Quality</a></li><li><a href="{pre}stories.html">Patient stories</a></li><li><a href="{pre}health-tech.html">Health tech</a></li><li><a href="{pre}newsroom.html">Newsroom</a></li><li><a href="{pre}privacy.html">Privacy</a></li></ul></div>
     <div><h2>Partners</h2><ul><li><a href="{pre}portfolio.html">Portfolio</a></li><li><a href="{pre}partners.html#models">Ways to partner</a></li><li><a href="{pre}partners.html#enquiry">Business enquiry</a></li></ul></div>
-    <div><h2>Patient access</h2><ul><li><a href="{pre}us/index.html">United States portal</a></li><li><a href="{pre}py/index.html">Portal Paraguay</a></li><li><a href="{pre}patients.html">How named-patient access works</a></li></ul></div>
+    <div><h2>Patient access</h2><ul><li><a href="{pre}us/index.html">United States portal</a></li><li><a href="{pre}py/index.html">Portal Paraguay</a></li><li><a href="{pre}patients.html">How named-patient access works</a></li><li><a href="{pre}guides.html">Health guides</a></li></ul></div>
   </div>
   <p class="legal small">Preview build for internal review, not for publication. Every placeholder, product status, country rule and health text needs Regulatory, medical and legal (MLR) approval before launch. Product information on this site is for business partners and healthcare professionals; it is not advice for patients.</p>
 </div></footer>
@@ -670,6 +670,10 @@ def patients_hub():
     <li><div><h3>Tracking and follow-up</h3><p>Track by reference and code, and report any side effect.</p></div></li>
   </ol>
 </div></section>
+<section class="section"><div class="wrap split">
+  <div><span class="label">Health guides</span><h2>Know when to see a doctor</h2><p class="muted">Plain guides on breast health, and on back pain and sciatica. They are not about any medicine.</p></div>
+  <div class="grid-2"><a class="card door" href="breast-health.html"><h3>Breast health</h3><span class="go">Open the guide</span></a><a class="card door" href="back-pain.html"><h3>Back pain and sciatica</h3><span class="go">Open the guide</span></a></div>
+</div></section>
 <section class="section" id="report"><div class="wrap split">
   <div><span class="label">Safety</span><h2>Report a side effect</h2><p class="muted">Use your country portal's form, or contact pharmacovigilance directly. In an emergency, call your local emergency number first.</p></div>
   <div class="grid-2"><a class="card door" href="us/my-care.html#report"><h3>United States</h3><span class="go">Report a side effect</span></a><a class="card door" href="py/my-care.html#report" hreflang="es"><h3>Paraguay</h3><span class="go">Reportar un efecto adverso</span></a></div>
@@ -685,6 +689,126 @@ def not_found():
   <div class="actions"><a class="btn btn-primary" href="/index.html">Go to the home page</a><a class="btn btn-quiet" href="/portfolio.html">See the portfolio</a></div>
 </div></section>'''
     write("404.html", head("Page not found: Bio Health Sciences", "This page could not be found.", "/") + company_header("", "/") + body + company_footer("/"))
+
+# ----------------------------------------------------------------------------------------------
+# HEALTH GUIDES (unbranded disease-awareness area, kept apart from product pages; pattern from the
+# pharma-access-health-tools skill, section 23). Informational only: no diagnosis, no risk score, no photos,
+# nothing leaves the device. Every sentence needs clinician and MLR review before launch.
+# ----------------------------------------------------------------------------------------------
+BREAST_SIGNS = [  # (name, plain description, drawing). Own wording and own drawings, not the Know Your Lemons card.
+    ("A thick area", "An area that feels thicker than the tissue around it.", '<ellipse cx="12" cy="13" rx="3.2" ry="2.2"/>'),
+    ("A dimple", "A dimple or puckering in the skin.", '<path d="M8 11q2 2.6 4 0"/>'),
+    ("A crusted nipple", "Crusting, scaling or a rash on the nipple.", '<circle cx="12" cy="14" r="2" stroke-dasharray="1.6 1.6"/>'),
+    ("Pain or itch in one spot", "Pain or itching that stays in one spot. It usually comes with another sign.", '<path d="M12 10v-2M9.5 11l-1.4-1.4M14.5 11l1.4-1.4M12 14.5h.01"/>'),
+    ("New fluid", "Fluid from the nipple that is new, apart from breast milk.", '<path d="M12 12.5q-2.2 2.6 0 4.4 2.2-1.8 0-4.4z"/>'),
+    ("Skin sores", "A sore or sores on the skin of the breast.", '<circle cx="9.5" cy="12" r="1.2"/><circle cx="14.5" cy="14.5" r="1.2"/>'),
+    ("A hard lump", "A hard lump in the breast or under the arm.", '<circle cx="12" cy="13" r="2.4" fill="currentColor"/>'),
+    ("Skin like orange peel", "Skin that looks like orange peel, or a rash.", '<path d="M8.5 11h.01M12 10.5h.01M15.5 11h.01M10 14h.01M14 14h.01M12 16.5h.01"/>'),
+    ("A new shape or size", "A change in the shape or size of the breast.", '<path d="M3.5 7q8.5-2.4 17 0" stroke-dasharray="1.6 1.6"/><path d="M2.5 9q1 9.5 9.5 10.5" stroke-dasharray="1.6 1.6"/>'),
+    ("A sunken nipple", "A nipple that has turned inward.", '<path d="M9.5 12.5l2.5 3 2.5-3"/>'),
+    ("A growing vein", "A vein that stands out and keeps growing.", '<path d="M8 10q2 1.4 1 3.4t2 3.6q2 .6 3-1"/>'),
+    ("A new bump", "A new bump on the breast or under the arm.", '<path d="M16.2 8.6a2.2 2.2 0 1 1 3 3"/>'),
+]
+OUTLINE = '<path d="M4 7q8-2.4 16 0M4 7c-1 7 3 12 8 12s9-5 8-12"/>'
+
+REDFLAGS_BACK = ["New problems passing urine or stool, or not being able to tell when you need to go",
+                 "Numbness around the groin, genitals or buttocks, where you would sit on a saddle",
+                 "Weakness in a leg that is getting worse",
+                 "Back pain together with a fever, a past cancer, or a major injury such as a fall or a car crash"]
+
+def guide_head(label, h1, lede, extra=""):
+    return (f'<section class="page-head"><div class="wrap"><span class="label">{label}</span><h1>{h1}</h1>'
+            f'<p class="lede">{lede}</p>{extra}</div></section>')
+
+def guide_note():
+    return ('<p class="small muted">General information, not advice for your situation. It does not diagnose anything and does not replace a doctor. '
+            'In an emergency call your local emergency number.</p>')
+
+def guides_hub():
+    body = guide_head("Health guides", "Plain guides to know when to see a doctor",
+        "Short guides on two common problems. They are not about any medicine, and they never replace a visit to a doctor.") + f'''
+<section class="section" style="padding-top:var(--s4)"><div class="wrap">
+  <div class="grid-2">
+    <a class="card door reveal" href="breast-health.html"><h3>Breast health</h3><p class="muted">Twelve changes to look for, a monthly reminder that stays on your phone, and what to do when you notice one.</p><span class="go">Open the guide</span></a>
+    <a class="card door reveal" href="back-pain.html"><h3>Back pain and sciatica</h3><p class="muted">Warning signs that need care the same day, what usually helps, and a pain diary you can show your doctor.</p><span class="go">Open the guide</span></a>
+  </div>
+  {slot("Medical reviewer name, review date and next review date for each guide, from the company's medical affairs team. Whether the company wants an unbranded health-information area at all is a decision for Medical Affairs, Regulatory and Legal.")}
+  <div style="margin-top:var(--s5)">{guide_note()}</div>
+</div></section>'''
+    ld("guides.html", {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Health guides", "audience": {"@type": "Patient"}, "publisher": {"@id": ORG_ID}})
+    write("guides.html", head("Health guides: Bio Health Sciences", "Plain-language guides to breast health, and to back pain and sciatica, with a reminder and a diary that stay on your device.", "") + company_header("guides.html") + body + company_footer(scripts='<script src="js/guides.js" defer></script>'))
+
+def breast_health():
+    cav = "".join(f'<li class="sign reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{OUTLINE}{d}</svg>'
+                  f'<h3>{E(n)}</h3><p>{E(t)}</p></li>' for n, t, d in BREAST_SIGNS)
+    body = guide_head("Health guides", "Know your breasts, notice a change",
+        "Twelve changes worth knowing. If you see one, book a visit with a doctor. Most changes are not serious, and only a doctor can tell.",
+        '<div class="actions"><a class="btn btn-primary" href="#signs">See the twelve changes</a><a class="btn btn-quiet" href="#reminder">Set a monthly reminder</a></div>') + f'''
+<section class="section" id="signs"><div class="wrap">
+  <div class="section-head"><div><span class="label">What to look for</span><h2>Twelve changes</h2></div><p class="muted">The drawings are simple outlines, not photographs. Look at your breasts and feel them, in the mirror and lying down, once a month.</p></div>
+  <ol class="tray" aria-label="Twelve breast changes">{cav}</ol>
+  <div class="callout reveal"><h3>Noticed a change?</h3><p>Book a visit with a doctor. Do not wait for it to hurt, and do not wait for the next check.</p></div>
+</div></section>
+
+<section class="section" id="reminder"><div class="wrap split">
+  <div><span class="label">Monthly reminder</span><h2>Choose your day</h2><p class="muted">Pick a day that is easy to remember. Some people choose a few days after their period ends. Your choice stays on this device and is never sent anywhere.</p></div>
+  <div class="card" data-guide="breast">
+    <form class="stack" data-reminder novalidate>
+      <div class="field"><label for="b-day">Day of the month (1 to 28)</label><input id="b-day" name="day" type="number" min="1" max="28" value="1" inputmode="numeric"><p class="error" data-err hidden></p></div>
+      <div class="field"><label for="b-time">Time</label><input id="b-time" name="time" type="time" value="09:00"></div>
+      <div class="actions"><button class="btn btn-primary" type="submit">Download calendar reminder</button><button class="btn btn-quiet" type="button" data-logcheck>I checked today</button></div>
+    </form>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+    <h3 class="small" style="margin-top:var(--s5)">Your last checks, kept on this device</h3>
+    <ul class="loglist" data-checks><li class="muted">No checks logged yet.</li></ul>
+    <p class="small muted">Never send photos of your body to a website or an app. This guide does not ask for any.</p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div><span class="label">Screening</span><h2>Mammograms and your country</h2></div>
+  <div>{slot("Screening ages, intervals and programme names quoted from the national guideline of each market, with the guideline date and a link, plus a finder for screening centres. Checked by a clinician.")}<p class="muted" style="margin-top:var(--s4)">A mammogram is an X-ray taken at a clinic and read by a radiologist. Your doctor tells you whether and when you need one.</p>{guide_note()}</div>
+</div></section>'''
+    ld("breast-health.html", {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Breast health guide", "audience": {"@type": "Patient"}, "publisher": {"@id": ORG_ID}, "about": {"@type": "MedicalCondition", "name": "Breast changes"}})
+    write("breast-health.html", head("Breast health guide: Bio Health Sciences", "Twelve breast changes to look for, a monthly reminder that stays on your phone, and what to do when you notice one.", "") + company_header("guides.html") + body + company_footer(scripts='<script src="js/guides.js" defer></script>'))
+
+def back_pain():
+    flags = "".join(f"<li>{E(f)}</li>" for f in REDFLAGS_BACK)
+    redflag = f'<aside class="redflag" role="note" aria-label="Warning signs"><h2>Get care the same day if you have</h2><ul>{flags}</ul><p>Go to an emergency department or call your local emergency number.</p></aside>'
+    body = guide_head("Health guides", "Back pain and sciatica",
+        "Most back pain gets better with time and staying active. Know the signs that need care the same day.") + f'''
+<section class="section" style="padding-top:var(--s4)"><div class="wrap">{redflag}</div></section>
+
+<section class="section"><div class="wrap split">
+  <div><span class="label">What it is</span><h2>When pain travels down the leg</h2></div>
+  <div><p>Sciatica is pain that starts in the lower back or buttock and runs down one leg, sometimes with tingling or numbness. It comes from an irritated nerve.</p>
+  <p class="muted">See a doctor if the pain is severe, keeps you from sleeping or moving, does not ease after a few weeks, or comes back again and again.</p></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div><span class="label">What usually helps</span><h2>Keep moving, gently</h2></div>
+  <div>{slot("Self-care and exercise advice quoted from the national or international clinical guideline for low back pain and sciatica, with its date, written and checked by a clinician. Exercise videos made by a physiotherapist, each saying: stop if the pain spreads or weakness appears.")}
+  <p class="muted" style="margin-top:var(--s4)">Ask a pharmacist or doctor before you take any pain medicine, and before you start any exercise programme.</p>{guide_note()}</div>
+</div></section>
+
+<section class="section" id="diary"><div class="wrap">
+  <div class="section-head"><div><span class="label">Pain diary</span><h2>Keep a record for your doctor</h2></div><p class="muted">The diary records. It does not read your answers or suggest a cause. It stays on this device until you print it.</p></div>
+  <div class="card" data-guide="diary">
+    <form class="diary-form" data-diary novalidate>
+      <div class="field"><label for="d-back">Back pain, 0 to 10</label><input id="d-back" name="back" type="number" min="0" max="10" inputmode="numeric" required></div>
+      <div class="field"><label for="d-leg">Leg pain, 0 to 10</label><input id="d-leg" name="leg" type="number" min="0" max="10" inputmode="numeric" required></div>
+      <div class="field"><label for="d-walk">Walking, minutes before you stop</label><input id="d-walk" name="walk" type="number" min="0" max="600" inputmode="numeric"></div>
+      <div class="field"><label for="d-sleep">Sleep, hours</label><input id="d-sleep" name="sleep" type="number" min="0" max="24" step="0.5" inputmode="decimal"></div>
+      <div class="field wide"><label for="d-meds">Medicines taken today</label><input id="d-meds" name="meds" type="text" autocomplete="off"></div>
+      <div class="actions wide"><button class="btn btn-primary" type="submit">Save today</button><button class="btn btn-quiet" type="button" data-print>Print for my doctor</button><button class="btn btn-quiet" type="button" data-clear>Clear the diary</button></div>
+      <p class="error wide" data-err hidden></p>
+    </form>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+    <div class="table-wrap"><table class="diary-table"><caption class="vh">Your saved days</caption><thead><tr><th scope="col">Date</th><th scope="col">Back</th><th scope="col">Leg</th><th scope="col">Walking (min)</th><th scope="col">Sleep (h)</th><th scope="col">Medicines</th></tr></thead><tbody data-rows><tr><td colspan="6" class="muted">No days saved yet.</td></tr></tbody></table></div>
+  </div>
+</div></section>'''
+    ld("back-pain.html", {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Back pain and sciatica guide", "audience": {"@type": "Patient"}, "publisher": {"@id": ORG_ID}, "about": {"@type": "MedicalCondition", "name": "Sciatica"}})
+    write("back-pain.html", head("Back pain and sciatica guide: Bio Health Sciences", "Warning signs that need care the same day, what usually helps, and a pain diary you can print for your doctor.", "") + company_header("guides.html") + body + company_footer(scripts='<script src="js/guides.js" defer></script>'))
 
 # ----------------------------------------------------------------------------------------------
 # PATIENT PORTALS (same template, one string table per country)
@@ -1071,6 +1195,7 @@ Facts on this site were last reviewed on 16 December 2026. Text in square bracke
 - [Portfolio]({url("portfolio.html")}): products by therapy area
 - [Partner with us]({url("partners.html")}): distribution, dossier licensing, contract manufacturing, tenders, named-patient programmes, partner FAQ
 - [Patient access]({url("patients.html")}): named-patient portals for the United States ({url("us/")}) and Paraguay ({url("py/")})
+- [Health guides]({url("guides.html")}): unbranded plain-language guides on breast health and on back pain and sciatica
 - [Health tech]({url("health-tech.html")}): Nirog.AI, pack verification, clinician calculators
 - [Newsroom]({url("newsroom.html")}): press releases and media kit
 
@@ -1086,7 +1211,7 @@ Facts on this site were last reviewed on 16 December 2026. Text in square bracke
 
 if __name__ == "__main__":
     register_structured_data()
-    home(); about(); portfolio(); partners(); stories(); health_tech(); patients_hub(); not_found()
+    home(); about(); portfolio(); partners(); stories(); health_tech(); patients_hub(); guides_hub(); breast_health(); back_pain(); not_found()
     for code, lang in (("us", "en"), ("py", "es")):
         portal_index(code, lang); portal_request(code, lang); portal_care(code, lang)
     newsroom(); privacy()
