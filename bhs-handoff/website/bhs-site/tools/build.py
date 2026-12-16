@@ -24,9 +24,9 @@ PRODUCTS = {
                   area="oncology", img="osimo", status="available", rx="Prescription only",
                   alt="Osimo osimertinib 80 mg, white bottle of 30 tablets with the Bio Health Sciences label"),
     "xlimo-t": dict(brand="Xlimo-T", inn="Tirzepatide", form="Injection, pre-filled syringe", strength="5 mg/0.5 mL", pack="1 single-dose pre-filled syringe",
-                    area="cardiometabolic", img="xlimo-t", status="available", rx="Prescription only",
-                    alt="Xlimo-T tirzepatide 5 mg/0.5 mL pre-filled syringe with the Bio Health Sciences label",
-                    img2="xlimo-t-box", alt2="Xlimo-T tirzepatide 5 mg/0.5 mL carton, white with a green stripe and the Bio Health Sciences label"),
+                    area="cardiometabolic", img="xlimo-t-box", status="available", rx="Prescription only",
+                    alt="Xlimo-T tirzepatide 5 mg/0.5 mL carton, white with a green stripe and the Bio Health Sciences label",
+                    img2="xlimo-t", alt2="Xlimo-T tirzepatide 5 mg/0.5 mL pre-filled syringe with the Bio Health Sciences label"),
     "xlimo-r": dict(brand="Xlimo-R", inn="Retatrutide", form="Injection, pre-filled syringe", strength="4 mg/0.5 mL", pack="1 single-dose pre-filled syringe",
                     area="cardiometabolic", img="xlimo-r", status="pipeline", rx="Investigational: not approved in any country",
                     alt="Xlimo-R retatrutide concept pack, silver carton with the Bio Health Sciences label",
@@ -38,8 +38,8 @@ PRODUCTS_ES = {
     "osimo": dict(form="Comprimidos recubiertos", pack="Frasco de 30 comprimidos", rx="Venta bajo receta",
                   alt="Osimo osimertinib 80 mg, frasco blanco de 30 comprimidos con la etiqueta de Bio Health Sciences"),
     "xlimo-t": dict(form="Inyección, jeringa prellenada", pack="1 jeringa prellenada de dosis única", rx="Venta bajo receta",
-                    alt="Xlimo-T tirzepatida 5 mg/0,5 mL, jeringa prellenada con la etiqueta de Bio Health Sciences", inn="Tirzepatida", strength="5 mg/0,5 mL",
-                    alt2="Xlimo-T tirzepatida 5 mg/0,5 mL, caja blanca con franja verde y la etiqueta de Bio Health Sciences"),
+                    alt="Xlimo-T tirzepatida 5 mg/0,5 mL, caja blanca con franja verde y la etiqueta de Bio Health Sciences", inn="Tirzepatida", strength="5 mg/0,5 mL",
+                    alt2="Xlimo-T tirzepatida 5 mg/0,5 mL, jeringa prellenada con la etiqueta de Bio Health Sciences"),
 }
 AREAS_ES = {"oncology": "Oncología", "cardiometabolic": "Cardiometabólico", "cns": "Sistema nervioso central", "dermatology": "Dermatología", "biologics": "Biológicos"}
 

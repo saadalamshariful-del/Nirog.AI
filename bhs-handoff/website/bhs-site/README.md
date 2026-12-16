@@ -59,4 +59,4 @@ Xlimo-T pre-filled syringe (cropped clear of a share-button overlay) and Xlimo-T
 The share buttons on the Xlimo-T carton and the purple Xlimo-R carton were painted out by interpolating across them; clean originals
 would be better. The gradient logo's edge is rough on dark backgrounds, so use it on light ones until a vector or high-resolution file arrives.
 Not used yet: the white hex pot (the screenshot cuts off its base and a button covers its edge) and the team photo (waiting for Alam to say where it goes).
-Product dialogs show a second pack image when a product has img2 and alt2 in PRODUCTS (tools/build.py).
+Cards show the first pack image (Xlimo-T: the carton); product dialogs add a second one (Xlimo-T: the syringe) when a product has img2 and alt2 in PRODUCTS (tools/build.py).
