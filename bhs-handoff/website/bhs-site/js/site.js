@@ -91,6 +91,11 @@ document.addEventListener('click', e => {
   $('#pd-title').textContent = `${p.brand}: ${p.inn} ${p.strength}`;
   const fig = $('#pd-figure'); fig.textContent = '';
   const pic = b.closest('.product')?.querySelector('picture'); if (pic) fig.append(pic.cloneNode(true));
+  if (pic && p.img2) {
+    const pic2 = pic.cloneNode(true);
+    for (const el of pic2.querySelectorAll('source,img')) for (const at of ['srcset', 'src']) if (el.hasAttribute(at)) el.setAttribute(at, el.getAttribute(at).replace(`/${p.img}.`, `/${p.img2}.`));
+    const im2 = pic2.querySelector('img'); if (im2) im2.alt = p.alt2 || ''; fig.append(pic2);
+  }
   const facts = $('#pd-facts'); facts.textContent = '';
   for (const [k, v] of [['Brand', p.brand], ['INN', p.inn], ['Form', p.form], ['Strength', p.strength], ['Pack', p.pack], ['Therapy area', p.areaName], ['Status', p.rx]]) {
     const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; facts.append(dt, dd);

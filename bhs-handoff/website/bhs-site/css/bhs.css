@@ -350,3 +350,8 @@ figcaption{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
 .diary-table th,.diary-table td{text-align:left;padding:var(--s2) var(--s4);border-bottom:1px solid var(--line)}
 .diary-table th{font-weight:500;color:var(--muted)}
 @media print{.page-head,.section:not(#diary),.redflag,.diary-form,.status,.section-head p{display:none!important}.section#diary{padding:0}.diary-table{font-size:12pt}}
+
+/* second pack image in the product dialog, logo pair in the media kit */
+#pd-figure{gap:var(--s4);align-content:center}
+.logo-pair{display:flex;gap:var(--s5);align-items:center}
+.logo-pair img{height:90px;width:auto;object-fit:contain}

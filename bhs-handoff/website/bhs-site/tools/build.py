@@ -25,10 +25,12 @@ PRODUCTS = {
                   alt="Osimo osimertinib 80 mg, white bottle of 30 tablets with the Bio Health Sciences label"),
     "xlimo-t": dict(brand="Xlimo-T", inn="Tirzepatide", form="Injection, pre-filled syringe", strength="5 mg/0.5 mL", pack="1 single-dose pre-filled syringe",
                     area="cardiometabolic", img="xlimo-t", status="available", rx="Prescription only",
-                    alt="Xlimo-T tirzepatide 5 mg/0.5 mL pre-filled syringe with the Bio Health Sciences label"),
+                    alt="Xlimo-T tirzepatide 5 mg/0.5 mL pre-filled syringe with the Bio Health Sciences label",
+                    img2="xlimo-t-box", alt2="Xlimo-T tirzepatide 5 mg/0.5 mL carton, white with a green stripe and the Bio Health Sciences label"),
     "xlimo-r": dict(brand="Xlimo-R", inn="Retatrutide", form="Injection, pre-filled syringe", strength="4 mg/0.5 mL", pack="1 single-dose pre-filled syringe",
                     area="cardiometabolic", img="xlimo-r", status="pipeline", rx="Investigational: not approved in any country",
-                    alt="Xlimo-R retatrutide concept pack, silver carton with the Bio Health Sciences label"),
+                    alt="Xlimo-R retatrutide concept pack, silver carton with the Bio Health Sciences label",
+                    img2="xlimo-r-purple", alt2="Xlimo-R retatrutide concept pack in a second colourway, white carton with a purple stripe"),
 }
 
 # Spanish product fields for the Paraguay portal (native-speaker and regulatory review needed)
@@ -36,7 +38,8 @@ PRODUCTS_ES = {
     "osimo": dict(form="Comprimidos recubiertos", pack="Frasco de 30 comprimidos", rx="Venta bajo receta",
                   alt="Osimo osimertinib 80 mg, frasco blanco de 30 comprimidos con la etiqueta de Bio Health Sciences"),
     "xlimo-t": dict(form="Inyección, jeringa prellenada", pack="1 jeringa prellenada de dosis única", rx="Venta bajo receta",
-                    alt="Xlimo-T tirzepatida 5 mg/0,5 mL, jeringa prellenada con la etiqueta de Bio Health Sciences", inn="Tirzepatida", strength="5 mg/0,5 mL"),
+                    alt="Xlimo-T tirzepatida 5 mg/0,5 mL, jeringa prellenada con la etiqueta de Bio Health Sciences", inn="Tirzepatida", strength="5 mg/0,5 mL",
+                    alt2="Xlimo-T tirzepatida 5 mg/0,5 mL, caja blanca con franja verde y la etiqueta de Bio Health Sciences"),
 }
 AREAS_ES = {"oncology": "Oncología", "cardiometabolic": "Cardiometabólico", "cns": "Sistema nervioso central", "dermatology": "Dermatología", "biologics": "Biológicos"}
 
@@ -1099,10 +1102,10 @@ def newsroom():
 <section class="section" id="media-kit"><div class="wrap split">
   <div><span class="label">Media kit</span><h2>Logos, pack shots and boilerplate</h2><p class="muted">Free to use in coverage of Bio Health Sciences. Please do not change the logo's colours or shape.</p></div>
   <div class="grid-2">
-    <div class="card"><img src="img/logo-180.png" alt="Bio Health Sciences logo, a green and blue cross with a figure" width="90" height="90"><h3 style="margin-top:var(--s4)">Logo</h3><p class="small"><a href="img/logo-512.png" download>PNG, 512 px</a><br><a href="img/logo-180.png" download>PNG, 180 px</a></p></div>
+    <div class="card"><div class="logo-pair"><img src="img/logo-180.png" alt="Bio Health Sciences logo, flat version: a green and blue cross with a figure" width="90" height="90"><img src="img/logo-gradient-512.png" alt="Bio Health Sciences logo, gradient version" width="90" height="90" loading="lazy"></div><h3 style="margin-top:var(--s4)">Logo</h3><p class="small">Flat version: <a href="img/logo-512.png" download>PNG, 512 px</a>, <a href="img/logo-180.png" download>PNG, 180 px</a><br>Gradient version: <a href="img/logo-gradient-512.png" download>PNG, 512 px</a></p></div>
     <div class="card"><h3>Brand colours</h3><ul class="small" style="list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)">
       <li><span class="swatch" style="--sw:var(--green-bright)"></span> Cross green <span class="mono">#2C8A1E</span></li><li><span class="swatch" style="--sw:var(--accent)"></span> Cross blue <span class="mono">#0B4EA2</span></li><li><span class="swatch" style="--sw:var(--deep)"></span> Deep navy <span class="mono">#0A2238</span></li></ul></div>
-    <div class="card"><h3>Pack shots</h3><p class="small"><a href="img/osimo.jpg" download>Osimo</a><br><a href="img/xlimo-t.jpg" download>Xlimo-T</a><br><a href="img/hexpot-silver.jpg" download>Hex pot concept</a></p></div>
+    <div class="card"><h3>Pack shots</h3><p class="small"><a href="img/osimo.jpg" download>Osimo</a><br><a href="img/xlimo-t.jpg" download>Xlimo-T syringe</a><br><a href="img/xlimo-t-box.jpg" download>Xlimo-T carton</a><br><a href="img/hexpot-silver.jpg" download>Hex pot concept</a></p></div>
     <div class="card"><h3>Boilerplate</h3><p class="small">{E(BOILERPLATE)}</p></div>
   </div>
 </div></section>

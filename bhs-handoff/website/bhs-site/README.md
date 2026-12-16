@@ -53,6 +53,10 @@ pipeline filter, product dialog, no pipeline product in the portals. Colour cont
 NOT checked: a real browser (none available in this cloud session), so the 3D scene and layouts have not been seen on screen.
 
 ## Images
-From the client's uploads: logo (flat version, background removed), Osimo bottle, Xlimo-T pre-filled syringe
-(cropped clear of a share-button overlay), Xlimo-R carton, silver hex-pot concept, capsule-pot poster.
-The Xlimo-T carton photo had a screenshot share button over it and was left out; a clean original would replace the syringe shot.
+From the client's uploads: logo in two versions (flat, and gradient on a transparent background made from the JPG), Osimo bottle,
+Xlimo-T pre-filled syringe (cropped clear of a share-button overlay) and Xlimo-T carton, Xlimo-R carton in silver and in purple
+(pipeline only; shown in the Xlimo-R product details, never in a portal, never orderable), silver hex-pot concept, capsule-pot poster.
+The share buttons on the Xlimo-T carton and the purple Xlimo-R carton were painted out by interpolating across them; clean originals
+would be better. The gradient logo's edge is rough on dark backgrounds, so use it on light ones until a vector or high-resolution file arrives.
+Not used yet: the white hex pot (the screenshot cuts off its base and a button covers its edge) and the team photo (waiting for Alam to say where it goes).
+Product dialogs show a second pack image when a product has img2 and alt2 in PRODUCTS (tools/build.py).
