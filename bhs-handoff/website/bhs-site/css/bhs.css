@@ -364,3 +364,8 @@ figcaption{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
 #pd-figure{gap:var(--s4);align-content:center}
 .logo-pair{display:flex;gap:var(--s5);align-items:center}
 .logo-pair img{height:90px;width:auto;object-fit:contain}
+
+/* sites bar, guide line */
+.bar-links{display:flex;gap:var(--s4);flex-wrap:wrap}
+.guide-line{display:flex;gap:var(--s4);align-items:center;margin-bottom:var(--s5)}
+.guide-line .mascot-sm{margin:0;flex:none;max-width:96px}

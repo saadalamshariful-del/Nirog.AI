@@ -128,7 +128,7 @@ def company_footer(pre="", scripts=""):
     </div>
     <div><h2>Company</h2><ul><li><a href="{pre}about.html">About us</a></li><li><a href="{pre}about.html#quality">Quality</a></li><li><a href="{pre}stories.html">Patient stories</a></li><li><a href="{pre}health-tech.html">Health tech</a></li><li><a href="{pre}newsroom.html">Newsroom</a></li><li><a href="{pre}mascot.html">Our mascot</a></li><li><a href="{pre}privacy.html">Privacy</a></li></ul></div>
     <div><h2>Partners</h2><ul><li><a href="{pre}portfolio.html">Portfolio</a></li><li><a href="{pre}partners.html#models">Ways to partner</a></li><li><a href="{pre}partners.html#enquiry">Business enquiry</a></li></ul></div>
-    <div><h2>Patient access</h2><ul><li><a href="{pre}us/index.html">United States portal</a></li><li><a href="{pre}py/index.html">Portal Paraguay</a></li><li><a href="{pre}patients.html">How named-patient access works</a></li><li><a href="{pre}guides.html">Health guides</a></li></ul></div>
+    <div><h2>Patient access</h2><ul><li><a href="{pre}us/index.html">United States portal</a></li><li><a href="{pre}py/index.html">Portal Paraguay</a></li><li><a href="{pre}patients.html">How named-patient access works</a></li><li><a href="{pre}b2b/index.html">Partner Portal</a></li><li><a href="{pre}healthtech/index.html">Health Tech site</a></li><li><a href="{pre}guides.html">Health guides</a></li></ul></div>
   </div>
   <p class="legal small">Preview build for internal review, not for publication. Every placeholder, product status, country rule and health text needs Regulatory, medical and legal (MLR) approval before launch. Product information on this site is for business partners and healthcare professionals; it is not advice for patients.</p>
 </div></footer>
@@ -156,7 +156,7 @@ def seo_inject(rel, text):
             f'<meta name="twitter:title" content="{title}">']
     if rel[:3] in ("us/", "py/"):
         tail = rel[3:]
-        tags += [f'<link rel="alternate" hreflang="en-US" href="{url("us/" + tail)}">', f'<link rel="alternate" hreflang="es-PY" href="{url("py/" + tail)}">',
+        tags += [f'<link rel="alternate" hreflang="en" href="{url("us/" + tail)}">', f'<link rel="alternate" hreflang="es-PY" href="{url("py/" + tail)}">',
                  f'<link rel="alternate" hreflang="x-default" href="{url("us/" + tail)}">']
     # Preview: noindex stays until launch. At launch remove this line and open robots.txt.
     text = text.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n' + "\n".join(tags), 1)
@@ -199,7 +199,7 @@ def write(rel, text):
     print("wrote", rel)
 
 def write_seo_files():
-    alt = lambda r: (f'\n    <xhtml:link rel="alternate" hreflang="en-US" href="{url("us/" + r[3:])}"/><xhtml:link rel="alternate" hreflang="es-PY" href="{url("py/" + r[3:])}"/>' if r[:3] in ("us/", "py/") else "")
+    alt = lambda r: (f'\n    <xhtml:link rel="alternate" hreflang="en" href="{url("us/" + r[3:])}"/><xhtml:link rel="alternate" hreflang="es-PY" href="{url("py/" + r[3:])}"/>' if r[:3] in ("us/", "py/") else "")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     sm += "".join(f'  <url><loc>{url(r)}</loc><lastmod>2026-12-16</lastmod>{alt(r)}</url>\n' for r in PAGES) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm)
@@ -325,12 +325,13 @@ def home():
 </section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><div><span class="label">Three ways in</span><h2>One supplier, three doors</h2></div>
-    <p class="muted">Business partners, patients abroad and health systems each have their own place to start.</p></div>
+  <div class="section-head"><div><span class="label">Our sites</span><h2>Pick the door that fits you</h2></div>
+    <p class="muted">Partners, patients and health systems each have their own site. Plus, our guide, points the way.</p></div>
+  <div class="guide-line">{mascot("point", "", cls="mascot mascot-sm")}<p class="muted" style="margin:0">Not sure where to start? Business partners go to the Partner Portal, physicians and patients to Patient Access, and health systems to Health Tech.</p></div>
   <div class="grid-3">
-    <a class="card door reveal" href="partners.html"><span class="tag tag-info" style="justify-self:start">Business partners</span><h3>Supply, licensing and manufacturing</h3><p class="muted">Distribution and registration, dossier licensing, contract manufacturing and tenders.</p><span class="go">Partner with us</span></a>
-    <a class="card door reveal" href="patients.html"><span class="tag tag-ok" style="justify-self:start">Patients and physicians</span><h3>Patient access portals</h3><p class="muted">Named-patient supply in the United States and Paraguay, with reminders, refills and order tracking.</p><span class="go">Open patient access</span></a>
-    <a class="card door reveal" href="health-tech.html"><span class="tag" style="justify-self:start">Health systems</span><h3>Health tech</h3><p class="muted">Nirog.AI, clinical decision support and software for patients and partners.</p><span class="go">See health tech</span></a>
+    <a class="card door reveal" href="b2b/index.html"><span class="tag tag-info" style="justify-self:start">Distributors and business partners</span><h3>BHS Partner Portal</h3><p class="muted">Catalogue, dossiers, orders and tenders for distributors, licensees, contract manufacturers and institutions.</p><span class="go">Open the Partner Portal</span></a>
+    <a class="card door reveal" href="patients.html"><span class="tag tag-ok" style="justify-self:start">Patients and physicians</span><h3>BHS Patient Access</h3><p class="muted">Our official named-patient access site, run from the United States, with a Spanish portal for Paraguay. Reminders, refills and order tracking.</p><span class="go">Open patient access</span></a>
+    <a class="card door reveal" href="healthtech/index.html"><span class="tag" style="justify-self:start">Health systems</span><h3>BHS Health Tech</h3><p class="muted">Our health tech division's own site: Nirog.AI, clinician tools and patient tools.</p><span class="go">Open BHS Health Tech</span></a>
   </div>
 </div></section>
 
@@ -660,7 +661,7 @@ def health_tech():
 </div></section>
 
 <section class="section"><div class="wrap split">
-  <div><span class="label">For partners</span><h2>A partner portal for orders and documents</h2><p class="muted">Distributors and licensees see orders, shipments, certificates of analysis and dossier updates in one place.</p></div>
+  <div><span class="label">For partners</span><h2>A partner portal for orders and documents</h2><p class="muted">Distributors and licensees see orders, shipments, certificates of analysis and dossier updates in one place.</p><p><a class="btn btn-quiet" href="b2b/index.html">Open the Partner Portal</a></p></div>
   <div class="app-frame"><div class="bar"><span>Partner portal: orders</span><span>Example rows, not real orders</span></div>
     <div class="table-wrap" style="border:0;border-radius:0"><table><thead><tr><th scope="col">Order</th><th scope="col">Product</th><th scope="col">Status</th><th scope="col">Documents</th></tr></thead><tbody>
     <tr><td class="mono">EX-0001</td><td>Osimo 80 mg</td><td><span class="tag tag-info">Batch released</span></td><td>Certificate of analysis</td></tr>
@@ -674,7 +675,21 @@ def health_tech():
   <p>Software that analyses one patient's data to suggest a diagnosis or treatment can be a regulated medical device: in the United States under FDA's clinical decision support guidance, in the EU under MDR Rule 11, and under each market's own rules (Bangladesh DGDA rules not yet checked). The patient tools here stay informational. Any diagnosis aid, including imaging AI, needs clearance in the country of use and a clinician confirming every result.</p></div>
 </div></section>
 '''
-    write("health-tech.html", head("Health tech: Bio Health Sciences", "Nirog.AI, clinician decision support and patient and partner software from Bio Health Sciences.", "") + company_header("health-tech.html") + body + company_footer())
+    ld("healthtech/index.html", *LD.get("health-tech.html", []))
+    write("healthtech/index.html", head("BHS Health Tech: software that follows the medicine", "Nirog.AI, clinician decision support and patient and partner software from the Bio Health Sciences health tech division.", "../") + site_header("healthtech", "index.html") + reprefix(body, "../") + site_footer("healthtech"))
+    overview = f'''
+<section class="page-head"><div class="wrap head-split"><div>
+  <span class="label">Health tech</span><h1>Software that follows the medicine</h1>
+  <p class="lede">Our health tech division has its own site: Nirog.AI, tools for patients, and tools for clinicians and partners.</p>
+  <div class="actions"><a class="btn btn-primary" href="healthtech/index.html">Open BHS Health Tech</a><a class="btn btn-quiet" href="guides.html">Read the health guides</a></div></div>{mascot("point")}
+</div></section>
+<section class="section" style="padding-top:var(--s4)"><div class="wrap"><div class="grid-3">
+  <a class="card door reveal" href="healthtech/index.html#nirog"><h3>Nirog.AI</h3><p class="muted">One record from the plant to the patient: quality data, pharmacovigilance and patients' own medicine records.</p><span class="go">See Nirog.AI</span></a>
+  <a class="card door reveal" href="healthtech/index.html#verify"><h3>Patient tools</h3><p class="muted">Verify a pack, reminders, refills and tracking, and plain health guides.</p><span class="go">See patient tools</span></a>
+  <a class="card door reveal" href="healthtech/index.html#cdss"><h3>Clinician tools</h3><p class="muted">Body surface area and creatinine clearance calculators that show their formula, inputs and units.</p><span class="go">Try the calculators</span></a>
+</div></div></section>
+'''
+    write("health-tech.html", head("Health tech: Bio Health Sciences", "Nirog.AI, clinician decision support and patient and partner software from Bio Health Sciences.", "") + company_header("health-tech.html") + overview + company_footer())
 
 def patients_hub():
     body = f'''
@@ -684,8 +699,8 @@ def patients_hub():
 </div></section>
 <section class="section" style="padding-top:var(--s4)"><div class="wrap">
   <div class="grid-2">
-    <a class="card door reveal" href="us/index.html" hreflang="en"><span class="country-tag">United States</span><h3>BHS Patient Access, United States</h3><p class="muted">Requests from US physicians, reminders, refills and order tracking. In English.</p><span class="go">Open the US portal</span></a>
-    <a class="card door reveal" href="py/index.html" hreflang="es"><span class="country-tag">Paraguay</span><h3>BHS Acceso para Pacientes, Paraguay</h3><p class="muted">Solicitudes de médicos en Paraguay, recordatorios, reposición y seguimiento. En español.</p><span class="go">Abrir el portal de Paraguay</span></a>
+    <a class="card door reveal" href="us/index.html" hreflang="en"><span class="country-tag">Official site, in English</span><h3>BHS Patient Access</h3><p class="muted">Our official named-patient access site, run from the United States. Requests from physicians, reminders, refills and order tracking. Each country's rules apply.</p><span class="go">Open BHS Patient Access</span></a>
+    <a class="card door reveal" href="py/index.html" hreflang="es"><span class="country-tag">Paraguay, en español</span><h3>BHS Acceso para Pacientes, Paraguay</h3><p class="muted">Solicitudes de médicos en Paraguay, recordatorios, reposición y seguimiento. En español.</p><span class="go">Abrir el portal de Paraguay</span></a>
   </div>
 </div></section>
 <section class="section"><div class="wrap split">
@@ -860,7 +875,9 @@ T = {
    faq="Questions", faqs=[("Can I order a medicine myself?", "No. Requests come from your treating physician. You can share this portal with them."), ("Is my information stored online?", "Reminders and refill plans stay on this device. Requests and side-effect reports go to our team in the live service."), ("What if I have a reaction?", "If it is serious, call 911 now. Then tell your physician and report it here."), ("How is a named-patient order paid?", "We send a proforma invoice after the documents are checked, and payment is by bank transfer. We never store card details."), ("How long does it take?", "It depends on the documents FDA requires for the medicine. [Typical lead time from Regulatory Affairs]")],
    emergency="In an emergency call 911.",
    disclaimer="Supply is subject to US law, a valid prescription and, where required, FDA authorisation. Nothing on this site is medical advice.",
-   foot_note="Preview build for internal review, not for publication. All text needs Regulatory, medical and legal review."),
+   foot_note="Preview build for internal review, not for publication. All text needs Regulatory, medical and legal review. [US corporate office: address, phone and licence details, to be confirmed.]",
+   global_h="Patients in other countries", global_p="This is Bio Health Sciences' official named-patient access site, and physicians outside the United States can ask us here too. Each country's rules decide what we can send, and where a country has no rule card yet we ask you to contact us before requesting. [Country list and rules: Regulatory Affairs. US corporate office details: to be confirmed.]",
+   global_link="Portal for Paraguay, in Spanish"),
  "es": dict(
    portal="BHS Acceso para Pacientes", country="Paraguay", back="Sitio corporativo de Bio Health Sciences",
    nav=[("index.html", "Inicio"), ("index.html#medicines", "Medicamentos"), ("request.html", "Para médicos"), ("my-care.html", "Mis medicamentos"), ("my-care.html#track", "Seguir un pedido")],
@@ -1003,6 +1020,7 @@ def portal_index(code, lang):
   <div><span class="label">{E(t["rules"])}</span><h2>{E(t["rules_h"])}</h2></div>
   <div class="panel rule-card"><dl>{rules}</dl></div>
 </div></section>
+{(f'<section class="section"><div class="wrap split"><div><span class="label">{E(t["global_h"])}</span></div><div><p>{E(t["global_p"])}</p><p><a class="btn btn-quiet" href="../py/index.html" hreflang="es" lang="es">{E(t["global_link"])}</a></p></div></div></section>' if t.get("global_h") else "")}
 <section class="section"><div class="wrap split"><div><span class="label">{E(t["faq"])}</span></div><div>{faqs}</div></div></section>
 '''
     write(f"{code}/index.html", portal_head(code, lang, f'{t["portal"]}: {t["country"]}', t["lede"]) + portal_header(code, t, "index.html") + body + portal_footer(t))
@@ -1266,9 +1284,10 @@ Facts on this site were last reviewed on 16 December 2026. Text in square bracke
 - [About and fact sheet]({url("about.html")}): history, leadership, quality record
 - [Portfolio]({url("portfolio.html")}): products by therapy area
 - [Partner with us]({url("partners.html")}): distribution, dossier licensing, contract manufacturing, tenders, named-patient programmes, partner FAQ
-- [Patient access]({url("patients.html")}): named-patient portals for the United States ({url("us/")}) and Paraguay ({url("py/")})
+- [Patient access]({url("patients.html")}): official named-patient access site, run from the United States ({url("us/")}), and a Spanish portal for Paraguay ({url("py/")})
 - [Health guides]({url("guides.html")}): unbranded plain-language guides on breast health and on back pain and sciatica
-- [Health tech]({url("health-tech.html")}): Nirog.AI, pack verification, clinician calculators
+- [Partner Portal]({url("b2b/")}): catalogue, dossiers, orders and tenders for distributors, licensees, contract manufacturers and institutions
+- [Health Tech site]({url("healthtech/")}): Nirog.AI, pack verification, clinician calculators (overview at {url("health-tech.html")})
 - [Newsroom]({url("newsroom.html")}): press releases and media kit
 
 ## Products
@@ -1281,11 +1300,146 @@ Facts on this site were last reviewed on 16 December 2026. Text in square bracke
 """)
     print("wrote llms.txt")
 
+# ----------------------------------------------------------------------------------------------
+# SIBLING SITES: the Partner Portal (b2b/) and the Health Tech site (healthtech/) have their own shell,
+# like the patient portals. Folders now; each can move to its own subdomain at launch.
+# ----------------------------------------------------------------------------------------------
+SITES = {
+ "b2b": dict(name="BHS Partner Portal", sub="Distributors, licensees and institutions", cta=("request.html", "Request partner access"),
+             nav=[("index.html", "Overview"), ("catalogue.html", "Catalogue"), ("request.html", "Partner access")],
+             note="For distributors, licensees, contract manufacturers and institutions. Product information is for business partners and healthcare professionals."),
+ "healthtech": dict(name="BHS Health Tech", sub="Nirog.AI, patient tools and clinician tools", cta=("index.html#cdss", "Try the clinician tools"),
+             nav=[("index.html", "Overview"), ("index.html#nirog", "Nirog.AI"), ("index.html#cdss", "Clinician tools"), ("../guides.html", "Health guides")],
+             note="Software that supports a qualified person's decision. It never diagnoses, prescribes or changes a dose. Nothing here is medical advice."),
+}
+SITE_LINKS = [("../patients.html", "Patient access"), ("../b2b/index.html", "Partner Portal"), ("../healthtech/index.html", "Health Tech")]
+
+def reprefix(html_, pre):
+    # Make a body written for the site root work from a sub-folder.
+    return re.sub(r'(\b(?:href|src|srcset|data-model|data-video|data-captions|poster)=")(?!https?:|#|mailto:|/|\.\./|data:)([^"]+)"', lambda m: f"{m.group(1)}{pre}{m.group(2)}\"", html_)
+
+def site_header(key, current):
+    sd = SITES[key]
+    others = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in SITE_LINKS if not h.startswith(f"../{key}/"))
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<nav class="portal-bar" aria-label="Bio Health Sciences sites"><div class="wrap"><a href="../index.html">Bio Health Sciences company site</a><span class="bar-links">{others}</span></div></nav>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{E(sd["name"])}<small>{E(sd["sub"])}</small></span></a>
+  <nav class="nav nav-desktop" aria-label="{E(sd["name"])}">{nav_list(sd["nav"], current, sd["cta"])}</nav>
+  <details class="nav nav-toggle"><summary>Menu</summary><nav aria-label="{E(sd["name"])}, small screens">{nav_list(sd["nav"], current, sd["cta"])}</nav></details>
+</div></header>
+<main id="main">'''
+
+def site_footer(key):
+    sd = SITES[key]
+    links = "".join(f'<li><a href="{h}">{E(t)}</a></li>' for h, t in [("../index.html", "Company site"), ("../about.html", "About us"), ("../portfolio.html", "Portfolio"), ("../newsroom.html", "Newsroom")] + SITE_LINKS)
+    return f'''</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{E(sd["name"])}<small>{E(sd["sub"])}</small></span></a>
+      <p class="small" style="margin-top:var(--s4)">{E(sd["note"])}</p></div>
+    <div><h2>Bio Health Sciences</h2><ul>{links}</ul></div>
+  </div>
+  <p class="legal small">Preview build for internal review, not for publication. All text needs Regulatory, medical and legal review. [Company address, licence numbers, privacy notice]</p>
+</div></footer>
+<script src="../js/site.js" defer></script>
+</body></html>
+'''
+
+def b2b_pages():
+    areas = dict((a[0], a[1]) for a in AREAS)
+    # --- overview
+    body = f'''
+<section class="page-head"><div class="wrap head-split"><div>
+  <span class="label">Partner Portal</span><h1>One place to work with us</h1>
+  <p class="lede">For distributors, licensees, contract manufacturers and institutions. We start with a confidentiality agreement and open the rest once we have verified your company.</p>
+  <div class="actions"><a class="btn btn-primary" href="request.html">Request partner access</a><a class="btn btn-quiet" href="catalogue.html">Browse the catalogue</a></div></div>{mascot("wave", "../")}
+</div></section>
+<section class="section" style="padding-top:var(--s4)"><div class="wrap">
+  <div class="section-head"><div><span class="label">What you can do</span><h2>Everything a partnership needs</h2></div><p class="muted">Rows and screens in the live portal are examples until the company supplies the data.</p></div>
+  <div class="grid-3">
+    <a class="card door reveal" href="catalogue.html"><span class="tag tag-info" style="justify-self:start">Open to visitors</span><h3>Catalogue</h3><p class="muted">Each product's name, form, strength and therapy area, with the fields partners see after verification.</p><span class="go">Browse the catalogue</span></a>
+    <div class="card reveal"><span class="tag" style="justify-self:start">After verification</span><h3>Dossier room</h3><p class="muted">The dossier index by CTD module, opened once a confidentiality agreement is signed.</p></div>
+    <div class="card reveal"><span class="tag" style="justify-self:start">After verification</span><h3>Orders and shipments</h3><p class="muted">Batch, certificate of analysis, temperature log and proof of delivery for each order.</p></div>
+    <div class="card reveal"><span class="tag" style="justify-self:start">After verification</span><h3>Registrations</h3><p class="muted">Status by market, confirmed by Regulatory Affairs, with the date it was last checked.</p></div>
+    <div class="card reveal"><span class="tag" style="justify-self:start">After verification</span><h3>Tenders</h3><p class="muted">Documents and answers for institutions that buy by tender.</p></div>
+    <a class="card door reveal" href="../partners.html#models"><span class="tag tag-info" style="justify-self:start">Open to visitors</span><h3>Ways to partner</h3><p class="muted">Distribution, dossier licensing, contract manufacturing and named-patient programmes.</p><span class="go">See the ways to partner</span></a>
+  </div>
+</div></section>
+<section class="section"><div class="wrap split">
+  <div><span class="label">How access works</span><h2>From request to first order</h2><p class="muted">The order is fixed. A person at Bio Health Sciences reviews every request.</p></div>
+  <ol class="steps">
+    <li><div><h3>You request access</h3><p>Company, country and what you need.</p></div></li>
+    <li><div><h3>We agree confidentiality</h3><p>A confidentiality agreement comes before any dossier.</p></div></li>
+    <li><div><h3>We verify your company</h3><p>Licences and regulator contacts, checked by a person.</p></div></li>
+    <li><div><h3>You open the dossier room</h3><p>Dossier index, specifications and stability summaries for your products.</p></div></li>
+    <li><div><h3>Quote, samples and first order</h3><p>Terms and lead times agreed in writing.</p></div></li>
+  </ol>
+</div></section>
+<section class="section"><div class="wrap">{slot("partner sign-in: the live portal needs an identity service, roles for each partner company and a data region, decided with IT and Legal.")}</div></section>
+'''
+    ld("b2b/index.html")
+    write("b2b/index.html", head("BHS Partner Portal: Bio Health Sciences", "The partner portal of Bio Health Sciences for distributors, licensees, contract manufacturers and institutions.", "../") + site_header("b2b", "index.html") + body + site_footer("b2b"))
+    # --- catalogue
+    def rows(status):
+        return "".join(f'<tr><th scope="row">{E(p["brand"])}</th><td>{E(p["inn"])}</td><td>{E(p["form"])}</td><td>{E(p["strength"])}</td><td>{E(areas[p["area"]])}</td></tr>' for p in PRODUCTS.values() if p["status"] == status)
+    head_row = '<thead><tr><th scope="col">Product</th><th scope="col">Active ingredient</th><th scope="col">Form</th><th scope="col">Strength</th><th scope="col">Therapy area</th></tr></thead>'
+    body = f'''
+<section class="page-head"><div class="wrap">
+  <span class="label">Catalogue</span><h1>Products for partners</h1>
+  <p class="lede">The public fields for each product. Partners see more after verification. Information is for business partners and healthcare professionals.</p>
+</div></section>
+<section class="section" style="padding-top:var(--s4)"><div class="wrap">
+  <h2>Available to partners</h2>
+  <div class="table-wrap"><table><caption class="vh">Products available to partners</caption>{head_row}<tbody>{rows("available")}</tbody></table></div>
+  <p class="small muted" style="margin-top:var(--s3)">More products follow as Regulatory Affairs confirms each one. {slot("further products, in the order Regulatory Affairs confirms them.")}</p>
+</div></section>
+<section class="section"><div class="wrap split">
+  <div><span class="label">After verification</span><h2>What partners see for each product</h2><p class="muted">These fields stay hidden until a confidentiality agreement is signed and your company is verified.</p></div>
+  <div><ul class="module-list">
+    <li><div><h3>Dossier format and index</h3><p>CTD or eCTD, with the index by module.</p></div></li>
+    <li><div><h3>Bioequivalence status</h3><p>Study summary, confirmed by Regulatory Affairs.</p></div></li>
+    <li><div><h3>Stability data and shelf life</h3><p>Conditions and results as filed.</p></div></li>
+    <li><div><h3>Active ingredient source</h3><p>Master file or certificate status.</p></div></li>
+    <li><div><h3>Registered markets</h3><p>Status by market with the date last checked.</p></div></li>
+  </ul>{slot("verified-partner fields for each product, confirmed by Regulatory Affairs.")}</div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>In development</h2>
+  <p class="muted">Pipeline products are open to development partnering only, where patent and regulatory status permit. They are not approved in any country and cannot be ordered.</p>
+  <div class="table-wrap"><table><caption class="vh">Pipeline products, not approved in any country</caption>{head_row}<tbody>{rows("pipeline")}</tbody></table></div>
+  <p style="margin-top:var(--s4)"><a class="btn btn-quiet" href="../partners.html#enquiry">Ask about development partnering</a></p>
+</div></section>
+'''
+    ld("b2b/catalogue.html")
+    write("b2b/catalogue.html", head("Catalogue: BHS Partner Portal", "Products from Bio Health Sciences for distributors, licensees and institutions: public fields and what partners see after verification.", "../") + site_header("b2b", "catalogue.html") + body + site_footer("b2b"))
+    # --- partner access request
+    opts = "".join(f'<option>{E(p["brand"])}: {E(p["inn"])}</option>' for p in PRODUCTS.values() if p["status"] == "available")
+    body = f'''
+<section class="page-head"><div class="wrap">
+  <span class="label">Partner access</span><h1>Request partner access</h1>
+  <p class="lede">Tell us who you are and what you need. A named person replies. Please do not send patient information here.</p>
+</div></section>
+<section class="section" style="padding-top:var(--s4)"><div class="wrap split">
+  <div><h2>Have these ready</h2><ul class="checklist"><li>Your company's registration and licence numbers.</li><li>The countries you want to supply or register in.</li><li>A contact at your regulator, if you have one.</li><li>The person who can sign a confidentiality agreement.</li></ul>{slot("business development contact: name, email and phone.")}</div>
+  <form class="panel" data-preview="Preview only: nothing was sent. In the live site this goes to business development." novalidate>
+    <div class="row-2">{field("b-co", "Company", extra='autocomplete="organization"')}{field("b-ctry", "Country or market", extra='autocomplete="country-name"')}{field("b-nm", "Your name", extra='autocomplete="name"')}{field("b-em", "Work email", "email", extra='autocomplete="email"')}</div>
+    <div class="field"><label for="b-role">Your company is a</label><select id="b-role" required><option value="">Choose one</option><option>Distributor</option><option>Licensee or marketing authorisation holder</option><option>Contract manufacturer (CDMO or CMO)</option><option>Hospital, institution or tender body</option><option>Regulator</option></select><p class="error" id="b-role-err"></p></div>
+    <div class="field"><label for="b-prod">Products of interest</label><select id="b-prod"><option value="">Not sure yet</option>{opts}</select></div>
+    <div class="field"><label for="b-msg">Message</label><textarea id="b-msg"></textarea></div>
+    <div class="field"><label class="check"><input id="b-agree" type="checkbox" required data-msg="Tick this box so we may use your details to reply."> We may use these details to reply to this request. [Link to privacy notice]</label><p class="error" id="b-agree-err"></p></div>
+    <button class="btn btn-primary" type="submit">Send request</button><p class="status" role="status"></p>
+  </form>
+</div></section>
+'''
+    ld("b2b/request.html")
+    write("b2b/request.html", head("Request partner access: BHS Partner Portal", "Ask Bio Health Sciences for partner access: tell us your company, your market and what you need.", "../") + site_header("b2b", "request.html") + body + site_footer("b2b"))
+
 if __name__ == "__main__":
     register_structured_data()
     home(); about(); portfolio(); partners(); stories(); health_tech(); patients_hub(); guides_hub(); breast_health(); back_pain(); not_found()
     for code, lang in (("us", "en"), ("py", "es")):
         portal_index(code, lang); portal_request(code, lang); portal_care(code, lang)
-    newsroom(); privacy(); mascot_page()
+    b2b_pages(); newsroom(); privacy(); mascot_page()
     for r in RELEASES: press_release(r)
     write_seo_files(); write_llms_txt()

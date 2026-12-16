@@ -8,9 +8,10 @@ Facts on this site were last reviewed on 16 December 2026. Text in square bracke
 - [About and fact sheet](https://bhsplc.com/about.html): history, leadership, quality record
 - [Portfolio](https://bhsplc.com/portfolio.html): products by therapy area
 - [Partner with us](https://bhsplc.com/partners.html): distribution, dossier licensing, contract manufacturing, tenders, named-patient programmes, partner FAQ
-- [Patient access](https://bhsplc.com/patients.html): named-patient portals for the United States (https://bhsplc.com/us/) and Paraguay (https://bhsplc.com/py/)
+- [Patient access](https://bhsplc.com/patients.html): official named-patient access site, run from the United States (https://bhsplc.com/us/), and a Spanish portal for Paraguay (https://bhsplc.com/py/)
 - [Health guides](https://bhsplc.com/guides.html): unbranded plain-language guides on breast health and on back pain and sciatica
-- [Health tech](https://bhsplc.com/health-tech.html): Nirog.AI, pack verification, clinician calculators
+- [Partner Portal](https://bhsplc.com/b2b/): catalogue, dossiers, orders and tenders for distributors, licensees, contract manufacturers and institutions
+- [Health Tech site](https://bhsplc.com/healthtech/): Nirog.AI, pack verification, clinician calculators (overview at https://bhsplc.com/health-tech.html)
 - [Newsroom](https://bhsplc.com/newsroom.html): press releases and media kit
 
 ## Products

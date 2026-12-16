@@ -87,3 +87,14 @@ Cards show the first pack image (Xlimo-T: the carton); product dialogs add a sec
   health guides, nav and card fixes, carton and logo images, accessibility fixes and Lighthouse and axe notes (three-way merge of tools/build.py, css/bhs.css and README.md).
 - mascot.html and the 8 pages that carry the mascot: axe 0 violations at 1440 and 390 px, no console errors, 3D viewer loads on desktop and phone.
 - The mascot sits in page headers only, never next to a medicine pack or claim. Final name still to be chosen. Still noindex; Xlimo-R still pipeline only.
+
+## Round 7 (16 Dec): sites structure, US site as the global patient access site
+- The company site now points to four sites, each with its own shell: BHS Patient Access (us/, English, the official named-patient access site run
+  from the United States; py/ is the Spanish portal for Paraguay), the new BHS Partner Portal (b2b/: overview, catalogue, partner access request)
+  and the new BHS Health Tech site (healthtech/, built from the former health-tech.html body; health-tech.html is now a short overview).
+  Folders now, each can move to its own subdomain at launch. The home page has a guide line with the mascot pointing to the three doors.
+- The English patient site says it serves physicians in other countries, with each country's rules deciding what is sent. The US corporate office
+  is only a placeholder ("to be confirmed"): the company has not confirmed it. hreflang for us/ is now "en" (was en-US).
+- Partner Portal catalogue shows Xlimo-R only in a separate "In development" table: no request or order button, development partnering only.
+  Xlimo-R is still absent from both patient portals.
+- Checked: axe 0 violations and no console errors on the 8 changed pages at 1440 and 390 px; verify-a-pack and the partner form work.
