@@ -50,7 +50,14 @@ Order tracking: reference BHS-DEMO, code 123456. Verify a pack: BHS-DEMO-0001.
 jsdom checks on all 14 pages: no script errors, one h1, labels and error slots, links, anchors and assets, copy rules,
 wizard validation, reminders, refill date, tracking demo, calculators (BSA 1.82 m2 at 170 cm/70 kg; CrCl 78 mL/min),
 pipeline filter, product dialog, no pipeline product in the portals. Colour contrast of the main pairs is 4.7:1 or better.
-NOT checked: a real browser (none available in this cloud session), so the 3D scene and layouts have not been seen on screen.
+Real browser (Chromium via Playwright, 16 Dec 2026): all 20 pages at 1440 and 390 px, no console errors or failed requests, no sideways scroll.
+axe-core 4.x (WCAG 2.0 to 2.2 A and AA plus best practices) on all 20 pages at both sizes: 0 violations after the round 5 fixes
+(heading order via aria-level, keyboard-reachable scrolling tables, a landmark around the portal bar).
+Lighthouse on all 20 pages, mobile and desktop: accessibility 100 and best practices 100 everywhere; performance 99 to 100 on every page
+except the home page (68 mobile, 73 desktop, because the 3D hero costs 650 ms to 3.4 s of main-thread time in this software-rendered
+headless browser; measure on a real phone). SEO scores 69 on purpose: the preview is noindex.
+Hosting items still open: gzip or brotli, cache headers, minified CSS and JS (Lighthouse flags them only because python http.server serves raw files).
+NOT checked: real iPhone and Android devices, a throttled cold load on real hardware, the fresh-critic pass.
 
 ## Images
 From the client's uploads: logo in two versions (flat, and gradient on a transparent background made from the JPG), Osimo bottle,

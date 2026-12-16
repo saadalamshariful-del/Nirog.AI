@@ -2,7 +2,7 @@
 """Builds every HTML page of the Bio Health Sciences preview from one set of layouts and data.
 Edit the data blocks below (products, portal lists, strings), then run:  python3 tools/build.py
 Square-bracketed text and yellow "Placeholder" boxes mark facts the company has not supplied yet."""
-import json, pathlib, html
+import json, pathlib, html, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = html.escape
@@ -167,7 +167,25 @@ def seo_inject(rel, text):
         text = text.replace("</head>", js + "\n</head>", 1)
     return text
 
+def fix_headings(text):
+    """Keep tags (the CSS keys on them) but give any heading that skips a level the next level up through aria-level."""
+    prev = [0]
+    def one(m):
+        n = int(m.group(1))
+        out = m.group(0)
+        if prev[0] and n > prev[0] + 1 and "aria-level" not in m.group(2):
+            out = f'<h{n}{m.group(2)} aria-level="{prev[0] + 1}">'; n = prev[0] + 1
+        prev[0] = n
+        return out
+    return re.sub(r'<h([1-6])((?:\s[^>]*)?)>', one, text)
+
+def fix_scroll_regions(text):
+    """A table that scrolls sideways must be reachable by keyboard and named."""
+    return re.sub(r'<div class="table-wrap"([^>]*)><table([^>]*)>(?:(<caption class="vh">([^<]*)</caption>))?', lambda m: (
+        f'<div class="table-wrap"{m.group(1)} tabindex="0" role="region" aria-label="{m.group(4) or "Table"}"><table{m.group(2)}>' + (m.group(3) or "")), text)
+
 def write(rel, text):
+    text = fix_scroll_regions(fix_headings(text))
     text = seo_inject(rel, text)
     p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text)
     if rel != "404.html": PAGES.append(rel)
@@ -924,7 +942,7 @@ def portal_header(code, t, current):
     items = t["nav"]
     cur = current
     return f'''<a class="skip" href="#main">{E(t["skip"])}</a>
-<div class="portal-bar"><div class="wrap"><a href="../index.html">{E(t["back"])}</a><a href="{other[0]}" hreflang="{other[2]}" lang="{other[2]}">{E(other[1])}</a></div></div>
+<nav class="portal-bar" aria-label="{E(t["back"])} / {E(other[1])}"><div class="wrap"><a href="../index.html">{E(t["back"])}</a><a href="{other[0]}" hreflang="{other[2]}" lang="{other[2]}">{E(other[1])}</a></div></nav>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html"><img src="../img/logo-64.png" alt="" width="34" height="34"><span class="brand-name">{E(t["portal"])}<small>{E(t["country"])}</small></span></a>
   <nav class="nav nav-desktop" aria-label="Portal">{nav_list(items, cur, ("my-care.html#report", t["cta"]))}</nav>
